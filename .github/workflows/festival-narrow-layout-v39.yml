@@ -1,0 +1,28 @@
+name: Version the festival stylesheet
+on:
+  push:
+    branches: [festival-narrow-layout-v39]
+    paths: [.github/workflows/festival-narrow-layout-v39.yml]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pin the revised stylesheet
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          page=Path('index.html')
+          source=page.read_bytes()
+          before=b'/assets/fest-masthead.css"'
+          assert source.count(before)==1
+          page.write_bytes(source.replace(before,b'/assets/fest-masthead.css?v=39"',1))
+          PY
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add index.html
+          git rm .github/workflows/festival-narrow-layout-v39.yml
+          git commit -m "Load the revised festival stylesheet without stale cache"
+          git push origin HEAD:festival-narrow-layout-v39
