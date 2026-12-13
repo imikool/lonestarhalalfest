@@ -757,6 +757,106 @@
       .footer-social a:hover { border-color: var(--gold-400); color: var(--gold-400); }
       .footer-social a svg { flex: none; }
 
+
+      /* ---------- Food Vendors on InstaFoods directory ---------- */
+      .food-vendors-band { background: var(--green-50); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+      @media (prefers-color-scheme: dark) { .food-vendors-band { background: var(--green-900); } }
+      .fv-stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 26px; }
+      .fv-stat {
+        background: var(--paper); border: 1px solid var(--line); border-radius: 999px;
+        padding: 9px 18px; font-weight: 700; font-size: 0.95rem; color: var(--green-800);
+      }
+      .fv-stat strong { color: var(--gold-700); font-size: 1.05rem; }
+      @media (prefers-color-scheme: dark) {
+        .fv-stat { color: var(--ink); }
+        .fv-stat strong { color: var(--gold-400); }
+      }
+      .fv-tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 14px; }
+      .fv-search { flex: 1 1 280px; position: relative; }
+      .fv-search input[type="search"] {
+        width: 100%; min-height: 54px; padding: 12px 18px 12px 48px;
+        font: inherit; font-size: 1rem; color: var(--ink); background: var(--paper);
+        border: 2px solid var(--line-strong); border-radius: 10px;
+        -webkit-appearance: none; appearance: none;
+      }
+      .fv-search input[type="search"]::placeholder { color: var(--ink-soft); }
+      .fv-search input[type="search"]:focus { outline: none; border-color: var(--gold-500); box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.4); }
+      .fv-search svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--gold-600); pointer-events: none; }
+      @media (prefers-color-scheme: dark) { .fv-search svg { color: var(--gold-400); } }
+      .fv-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+      .fv-filter {
+        min-height: 48px; padding: 10px 18px; border-radius: 999px; cursor: pointer;
+        border: 1.5px solid var(--line-strong); background: var(--paper);
+        color: var(--green-800); font: inherit; font-weight: 800; font-size: 0.94rem;
+      }
+      .fv-filter:hover { border-color: var(--gold-600); }
+      .fv-filter[aria-pressed="true"] { background: var(--green-700); border-color: var(--green-700); color: #fdfaf2; }
+      .fv-filter:focus-visible { outline: 3px solid var(--gold-400); outline-offset: 2px; }
+      @media (prefers-color-scheme: dark) { .fv-filter { color: var(--gold-400); } .fv-filter[aria-pressed="true"] { color: #fdfaf2; } }
+      .fv-count { margin: 0 0 18px; color: var(--ink-soft); font-size: 0.94rem; font-weight: 600; }
+      .fv-grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
+      @media (min-width: 640px) { .fv-grid { grid-template-columns: 1fr 1fr; } }
+      @media (min-width: 1020px) { .fv-grid { grid-template-columns: repeat(3, 1fr); } }
+      @media (min-width: 1500px) { .fv-grid { grid-template-columns: repeat(4, 1fr); } }
+      .fv-card {
+        display: flex; flex-direction: column; gap: 8px;
+        background: var(--paper); border: 1px solid var(--line); border-radius: 16px;
+        box-shadow: var(--shadow-sm); padding: 20px;
+      }
+      .fv-card[hidden] { display: none; }
+      .fv-card-top { display: flex; align-items: flex-start; gap: 13px; }
+      .fv-mono {
+        flex: none; width: 50px; height: 50px; border-radius: 13px;
+        background: var(--green-800); color: var(--gold-400);
+        display: flex; align-items: center; justify-content: center;
+        font-family: "Zilla Slab", Georgia, serif; font-weight: 700; font-size: 1.25rem;
+      }
+      .fv-card h3 { margin: 2px 0 0; font-size: 1.13rem; line-height: 1.25; color: var(--green-800); }
+      @media (prefers-color-scheme: dark) { .fv-card h3 { color: var(--ink); } }
+      .fv-cuisine { margin: 0; color: var(--ink-soft); font-size: 0.9rem; line-height: 1.45; }
+      .fv-meta { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-top: 2px; }
+      .fv-items { font-weight: 800; font-size: 0.88rem; color: var(--green-700); }
+      @media (prefers-color-scheme: dark) { .fv-items { color: var(--gold-400); } }
+      .fv-status {
+        font-size: 0.76rem; font-weight: 800; letter-spacing: 0.03em;
+        background: var(--gold-100); color: var(--gold-700);
+        border-radius: 999px; padding: 3px 10px;
+      }
+      @media (prefers-color-scheme: dark) { .fv-status { color: var(--gold-400); } }
+      .fv-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: auto; padding-top: 10px; }
+      .fv-actions a {
+        flex: 1 1 128px; display: inline-flex; align-items: center; justify-content: center;
+        min-height: 46px; padding: 10px 14px; border-radius: 9px;
+        font-weight: 800; font-size: 0.92rem; text-decoration: none; text-align: center;
+        border: 1.5px solid var(--green-700);
+      }
+      .fv-actions a.fv-view { background: var(--green-700); color: #fdfaf2; }
+      .fv-actions a.fv-view:hover { background: var(--green-600); border-color: var(--green-600); }
+      .fv-actions a.fv-claim { background: transparent; color: var(--green-700); }
+      .fv-actions a.fv-claim:hover { border-color: var(--gold-600); color: var(--gold-700); }
+      @media (prefers-color-scheme: dark) {
+        .fv-actions a.fv-claim { color: var(--gold-400); border-color: var(--line-strong); }
+        .fv-actions a.fv-claim:hover { border-color: var(--gold-500); color: var(--gold-400); }
+      }
+      .fv-empty {
+        display: none; background: var(--paper); border: 1px solid var(--line);
+        border-radius: 16px; padding: 28px 24px; text-align: center; color: var(--ink-soft);
+      }
+      .fv-empty.show { display: block; }
+      .fv-empty strong { color: var(--green-800); }
+      @media (prefers-color-scheme: dark) { .fv-empty strong { color: var(--ink); } }
+      .fv-cta {
+        margin-top: 30px; background: var(--green-900); border: 2px solid var(--gold-500);
+        border-radius: 18px; padding: 30px 26px; text-align: center;
+      }
+      .fv-cta h3 { margin: 0 0 8px; font-size: clamp(1.35rem, 3vw, 1.7rem); color: #fdfaf2; }
+      .fv-cta h3 .gold { color: var(--gold-400); }
+      .fv-cta p { margin: 0 auto 22px; color: #d9e8dc; max-width: 46rem; font-size: 0.98rem; }
+      .fv-cta-btns { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+      .fv-cta-btns .btn { min-height: 56px; padding: 14px 30px; font-size: 1.05rem; flex: 0 1 auto; }
+      @media (max-width: 560px) { .fv-cta-btns .btn { flex: 1 1 100%; width: 100%; } .fv-cta { padding: 26px 18px; } }
+      .fv-note { margin: 16px 0 0; color: var(--ink-soft); font-size: 0.88rem; text-align: center; }
+
       /* ---------- InstaFoods free-setup offer banner ---------- */
       .instafoods-offer { padding: 56px 0 8px; }
       @media (max-width: 560px) { .instafoods-offer { padding: 44px 0 4px; } }
@@ -2449,6 +2549,7 @@
         <div class="wrap nav-inner">
           <ul class="nav-links">
             <li><a href="#what-is-halal">What is Halal?</a></li>
+            <li><a href="#food-vendors">Food Vendors</a></li>
             <li><a href="#apply">Vendors</a></li>
             <li><a href="#sponsor">Sponsors</a></li>
             <li><a href="#performer">Performers</a></li>
@@ -2774,6 +2875,425 @@
           <p>Selling at the fest? Keep selling all year. Join InstaFoods as a vendor and we'll build your online store for you — your full menu, photos and prices, set up completely free. InstaFoods charges 0% commission, so you keep 100% of every sale; customers simply pay a small flat service fee per order. Restaurants, food trucks and home chefs are all welcome.</p>
           <a class="btn btn-gold" href="https://instafoods.us" target="_blank" rel="noopener">Join InstaFoods free — instafoods.us</a>
         </div>
+      </div>
+    </section>
+
+
+    <!-- ================= FOOD VENDORS ON INSTAFOODS ================= -->
+    <section class="section food-vendors-band" id="food-vendors" aria-labelledby="foodVendorsTitle">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="foodVendorsTitle">Food Vendors on InstaFoods</h2>
+          <p class="lede">Every food vendor in the InstaFoods United States catalog, loaded here so vendors and customers can view them from the Halal Fest website. Find your restaurant, food truck or home kitchen below — view your menu, or tap <strong>Claim this store</strong> to claim it on InstaFoods. Ordering opens once a store is claimed, verified and activated.</p>
+        </div>
+
+        <div class="fv-stats" aria-label="InstaFoods catalog totals">
+          <span class="fv-stat"><strong>41</strong> food vendors</span>
+          <span class="fv-stat"><strong>38</strong> restaurants</span>
+          <span class="fv-stat"><strong>3</strong> home chefs</span>
+          <span class="fv-stat"><strong>3,940</strong> menu items</span>
+          <span class="fv-stat"><strong>0%</strong> commission</span>
+        </div>
+
+        <div class="fv-tools">
+          <div class="fv-search">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+            <label class="visually-hidden" for="fvSearchInput">Search food vendors by name or cuisine</label>
+            <input type="search" id="fvSearchInput" placeholder="Search vendors — try your restaurant name" autocomplete="off" />
+          </div>
+          <div class="fv-filters" role="group" aria-label="Filter food vendors">
+            <button type="button" class="fv-filter" data-fv-filter="all" aria-pressed="true">All vendors</button>
+            <button type="button" class="fv-filter" data-fv-filter="restaurant" aria-pressed="false">Restaurants</button>
+            <button type="button" class="fv-filter" data-fv-filter="home_chef" aria-pressed="false">Home chefs</button>
+          </div>
+        </div>
+        <p class="fv-count" id="fvCount" role="status">Showing all 41 food vendors</p>
+
+        <div class="fv-grid" id="fvGrid">
+            <article class="fv-card" data-fv-type="restaurant" data-fv-search="abu omar halal restaurant · halal middle eastern / shawarma">
+              <div class="fv-card-top"><span class="fv-mono" aria-hidden="true">AO</span><h3>Abu Omar Halal</h3></div>
+              <p class="fv-cuisine">Restaurant · Halal Middle Eastern / Shawarma</p>
+              <div class="fv-meta"><span class="fv-items">72 menu items</span><span class="fv-status">Ordering setup pending</span></div>
+              <div class="fv-actions">
+                <a class="fv-view" href="https://instafoods.us/foods/stores/catalog_store_5f8f9630dc74c5a2ab260d52?country=US" target="_blank" rel="noopener" aria-label="View Abu Omar Halal menu on InstaFoods (opens in a new tab)">View menu</a>
+                <a class="fv-claim" href="https://instafoods.us/foods/claim/catalog_store_5f8f9630dc74c5a2ab260d52" target="_blank" rel="noopener" aria-label="Claim this store: Abu Omar Halal on InstaFoods (opens in a new tab)">Claim this store</a>
+              </div>
+            </article>
+            <article class="fv-card" data-fv-type="restaurant" data-fv-search="aga&#x27;s restaurant &amp; catering restaurant · indian and pakistani">
+              <div class="fv-card-top"><span class="fv-mono" aria-hidden="true">AR</span><h3>Aga&#x27;s Restaurant &amp; Catering</h3></div>
+              <p class="fv-cuisine">Restaurant · Indian and Pakistani</p>
+              <div class="fv-meta"><span class="fv-items">253 menu items</span><span class="fv-status">Ordering setup pending</span></div>
+              <div class="fv-actions">
+                <a class="fv-view" href="https://instafoods.us/foods/stores/catalog_store_85d64e3d92440683c36cb2e4?country=US" target="_blank" rel="noopener" aria-label="View Aga&#x27;s Restaurant &amp; Catering menu on InstaFoods (opens in a new tab)">View menu</a>
+                <a class="fv-claim" href="https://instafoods.us/foods/claim/catalog_store_85d64e3d92440683c36cb2e4" target="_blank" rel="noopener" aria-label="Claim this store: Aga&#x27;s Restaurant &amp; Catering on InstaFoods (opens in a new tab)">Claim this store</a>
+              </div>
+            </article>
+            <article class="fv-card" data-fv-type="restaurant" data-fv-search="al-shami restaurant · syrian and turkish mediterranean">
+              <div class="fv-card-top"><span class="fv-mono" aria-hidden="true">A</span><h3>Al-Shami</h3></div>
+              <p class="fv-cuisine">Restaurant · Syrian and Turkish Mediterranean</p>
+              <div class="fv-meta"><span class="fv-items">68 menu items</span><span class="fv-status">Ordering setup pending</span></div>
+              <div class="fv-actions">
+                <a class="fv-view" href="https://instafoods.us/foods/stores/catalog_store_fa6ed6d315ecb2b0bc63de1c?country=US" target="_blank" rel="noopener" aria-label="View Al-Shami menu on InstaFoods (opens in a new tab)">View menu</a>
+                <a class="fv-claim" href="https://instafoods.us/foods/claim/catalog_store_fa6ed6d315ecb2b0bc63de1c" target="_blank" rel="noopener" aria-label="Claim this store: Al-Shami on InstaFoods (opens in a new tab)">Claim this store</a>
+              </div>
+            </article>
+            <article class="fv-card" data-fv-type="restaurant" data-fv-search="bad as philly restaurant · halal american; philly cheesesteaks, burgers, wings, seafood, gyros">
+              <div class="fv-card-top"><span class="fv-mono" aria-hidden="true">BA</span><h3>Bad As Philly</h3></div>
+              <p class="fv-cuisine">Restaurant · Halal American; Philly cheesesteaks, burgers, wings, seafood, gyros</p>
+              <div class="fv-meta"><span class="fv-items">92 menu items</span><span class="fv-status">Ordering setup pending</span></div>
+              <div class="fv-actions">
+                <a class="fv-view" href="https://instafoods.us/foods/stores/catalog_store_73ddefe9ac0285d39e1e92f7?country=US" target="_blank" rel="noopener" aria-label="View Bad As Philly menu on InstaFoods (opens in a new tab)">View menu</a>
+                <a class="fv-claim" href="https://instafoods.us/foods/claim/catalog_store_73ddefe9ac0285d39e1e92f7" target="_blank" rel="noopener" aria-label="Claim this store: Bad As Philly on InstaFoods (opens in a new tab)">Claim this store</a>
+              </div>
+            </article>
+            <article class="fv-card" data-fv-type="restaurant" data-fv-search="biryani bliss restaurant · indian / south asian">
+              <div class="fv-card-top"><span class="fv-mono" aria-hidden="true">BB</span><h3>Biryani Bliss</h3></div>
+              <p class="fv-cuisine">Restaurant · Indian / South Asian</p>
+              <div class="fv-meta"><span class="fv-items">216 menu items</span><span class="fv-status">Ordering setup pending</span></div>
+              <div class="fv-actions">
+                <a class="fv-view" href="https://instafoods.us/foods/stores/catalog_store_f2b5fb2fe87e18a3838ebbb8?country=US" target="_blank" rel="noopener" aria-label="View Biryani Bliss menu on InstaFoods (opens in a new tab)">View menu</a>
+                <a class="fv-claim" href="https://instafoods.us/foods/claim/catalog_store_f2b5fb2fe87e18a3838ebbb8" target="_blank" rel="noopener" aria-label="Claim this store: Biryani Bliss on InstaFoods (opens in a new tab)">Claim this store</a>
+              </div>
+            </article>
+            <article class="fv-card" data-fv-type="restaurant" data-fv-search="bismillah cafe restaurant · pakistani-american / indo-pakistani">
+              <div class="fv-card-top"><span class="fv-mono" aria-hidden="true">BC</span><h3>Bismillah Cafe</h3></div>
+              <p class="fv-cuisine">Restaurant · Pakistani-American / Indo-Pakistani</p>
+              <div class="fv-meta"><span class="fv-items">129 menu items</span><span class="fv-status">Ordering setup pending</span></div>
+              <div class="fv-actions">
+                <a class="fv-view" href="https://instafoods.us/foods/stores/catalog_store_4bc9172db67139455b302439?country=US" target="_blank" rel="noopener" aria-label="View Bismillah Cafe menu on InstaFoods (opens in a new tab)">View menu</a>
+                <a class="fv-claim" href="https://instafoods.us/foods/claim/catalog_store_4bc9172db67139455b302439" target="_blank" rel="noopener" aria-label="Claim this store: Bismillah Cafe on InstaFoods (opens in a new tab)">Claim this store</a>
+              </div>
+            </article>
+            <article class="fv-card" data-fv-type="restaurant" data-fv-search="bismillah restaurant &amp; cafe restaurant · pakistani-american">
+              <div class="fv-card-top"><span class="fv-mono" aria-hidden="true">BR</span><h3>Bismillah Restaurant &amp; Cafe</h3></div>
+              <p class="fv-cuisine">Restaurant · Pakistani-American</p>
+              <div class="fv-meta"><span class="fv-items">123 menu items</span><span class="fv-status">Ordering setup pending</span></div>
+              <div class="fv-actions">
+                <a class="fv-view" href="https://instafoods.us/foods/stores/catalog_store_10d1390094f437a5e0dd6825?country=US" target="_blank" rel="noopener" aria-label="View Bismillah Restaurant &amp; Cafe menu on InstaFoods (opens in a new tab)">View menu</a>
+                <a class="fv-claim" href="https://instafoods.us/foods/claim/catalog_store_10d1390094f437a5e0dd6825" target="_blank" rel="noopener" aria-label="Claim this store: Bismillah Restaurant &amp; Cafe on InstaFoods (opens in a new tab)">Claim this store</a>
+              </div>
+            </article>
+            <article class="fv-card" data-fv-type="restaurant" data-fv-search="bundu khan kabab house restaurant · pakistani bbq / south asian">
+              <div class="fv-card-top"><span class="fv-mono" aria-hidden="true">BK</span><h3>Bundu Khan Kabab House</h3></div>
+              <p class="fv-cuisine">Restaurant · Pakistani BBQ / South Asian</p>
+              <div class="fv-meta"><span class="fv-items">55 menu items</span><span class="fv-status">Ordering setup pending</span></div>
+              <div class="fv-actions">
+                <a class="fv-view" href="https://instafoods.us/foods/stores/catalog_store_3c8fa9a75b70e96245e524e4?country=US" target="_blank" rel="noopener" aria-label="View Bundu Khan Kabab House menu on InstaFoods (opens in a new tab)">View menu</a>
+                <a class="fv-claim" href="https://instafoods.us/foods/claim/catalog_store_3c8fa9a75b70e96245e524e4" target="_blank" rel="noopener" aria-label="Claim this store: Bundu Khan Kabab House on InstaFoods (opens in a new tab)">Claim this store</a>
+              </div>
+            </article>
+            <article class="fv-card" data-fv-type="restaurant" data-fv-search="bundu khan kabab house restaurant · pakistani bbq, pakistani, indian">
+              <div class="fv-card-top"><span class="fv-mono" aria-hidden="true">BK</span><h3>Bundu Khan Kabab House</h3></div>
+              <p class="fv-cuisine">Restaurant · Pakistani BBQ, Pakistani, Indian</p>
+              <div class="fv-meta"><span class="fv-items">50 menu items</span><span class="fv-status">Ordering setup pending</span></div>
+              <div class="fv-actions">
+                <a class="fv-view" href="https://instafoods.us/foods/stores/catalog_store_b78f1fc6a162e1e848aed1c2?country=US" target="_blank" rel="noopener" aria-label="View Bundu Khan Kabab House menu on InstaFoods (opens in a new tab)">View menu</a>
+                <a class="fv-claim" href="https://instafoods.us/foods/claim/catalog_store_b78f1fc6a162e1e848aed1c2" target="_blank" rel="noopener" aria-label="Claim this store: Bundu Khan Kabab House on InstaFoods (opens in a new tab)">Claim this store</a>
+              </div>
+            </article>
+            <article class="fv-card" data-fv-type="restaurant" data-fv-search="busy boy mediterranean grill &amp; cafe restaurant · mediterranean, middle eastern, sandwiches, burgers, cafe, halal">
+              <div class="fv-card-top"><span class="fv-mono" aria-hidden="true">BB</span><h3>Busy Boy Mediterranean Grill &amp; Cafe</h3></div>
+              <p class="fv-cuisine">Restaurant · Mediterranean, Middle Eastern, sandwiches, burgers, cafe, halal</p>
+              <div class="fv-meta"><span class="fv-items">228 menu items</span><span class="fv-status">Ordering setup pending</span></div>
+              <div class="fv-actions">
+                <a class="fv-view" href="https://instafoods.us/foods/stores/catalog_store_5bafc302f64bc099f8f79f9e?country=US" target="_blank" rel="noopener" aria-label="View Busy Boy Mediterranean Grill &amp; Cafe menu on InstaFoods (opens in a new tab)">View menu</a>
+                <a class="fv-claim" href="https://instafoods.us/foods/claim/catalog_store_5bafc302f64bc099f8f79f9e" target="_blank" rel="noopener" aria-label="Claim this store: Busy Boy Mediterranean Grill &amp; Cafe on InstaFoods (opens in a new tab)">Claim this store</a>
+              </div>
+            </article>
+            <article class="fv-card" data-fv-type="restaurant" data-fv-search="cafe taj indo pak restaurant restaurant · indian, pakistani, indo-chinese">
+              <div class="fv-card-top"><span class="fv-mono" aria-hidden="true">CT</span><h3>Cafe Taj Indo Pak Restaurant</h3></div>
+              <p class="fv-cuisine">Restaurant · Indian, Pakistani, Indo-Chinese</p>
+              <div class="fv-meta"><span class="fv-items">136 menu items</span><span class="fv-status">Ordering setup pending</span></div>
+              <div class="fv-actions">
+                <a class="fv-view" href="https://instafoods.us/foods/stores/catalog_store_ba01fdcfc12efe4dbfbd70dc?country=US" target="_blank" rel="noopener" aria-label="View Cafe Taj Indo Pak Restaurant menu on InstaFoods (opens in a new tab)">View menu</a>
+                <a class="fv-claim" href="https://instafoods.us/foods/claim/catalog_store_ba01fdcfc12efe4dbfbd70dc" target="_blank" rel="noopener" aria-label="Claim this store: Cafe Taj Indo Pak Restaurant on InstaFoods (opens in a new tab)">Claim this store</a>
+              </div>
+            </article>
+            <article class="fv-card" data-fv-type="restaurant" data-fv-search="cluck clucks chicken &amp; waffles restaurant · north american, halal chicken &amp; waffles">
+              <div class="fv-card-top"><span class="fv-mono" aria-hidden="true">CC</span><h3>Cluck Clucks Chicken &amp; Waffles</h3></div>
+              <p class="fv-cuisine">Restaurant · North American, halal chicken &amp; waffles</p>
+              <div class="fv-meta"><span class="fv-items">106 menu items</span><span class="fv-status">Ordering setup pending</span></div>
+              <div class="fv-actions">
+                <a class="fv-view" href="https://instafoods.us/foods/stores/catalog_store_c2432292eb8c0b9617c112a9?country=US" target="_blank" rel="noopener" aria-label="View Cluck Clucks Chicken &amp; Waffles menu on InstaFoods (opens in a new tab)">View menu</a>
+                <a class="fv-claim" href="https://instafoods.us/foods/claim/catalog_store_c2432292eb8c0b9617c112a9" target="_blank" rel="noopener" aria-label="Claim this store: Cluck Clucks Chicken &amp; Waffles on InstaFoods (opens in a new tab)">Claim this store</a>
+              </div>
+            </article>
+            <article class="fv-card" data-fv-type="restaurant" data-fv-search="clutch city cluckers restaurant · halal nashville hot chicken, fried chicken, wings, sandwiches, wraps, tacos, waffles, seafood, shakes and american sides">
+              <div class="fv-card-top"><span class="fv-mono" aria-hidden="true">CC</span><h3>Clutch City Cluckers</h3></div>
+              <p class="fv-cuisine">Restaurant · Halal Nashville hot chicken, fried chicken, wings, sandwiches, wraps, tacos, waffles, seafood, shakes and American sides</p>
+              <div class="fv-meta"><span class="fv-items">56 menu items</span><span class="fv-status">Ordering setup pending</span></div>
+              <div class="fv-actions">
+                <a class="fv-view" href="https://instafoods.us/foods/stores/catalog_store_7fda949c78d94a8b49a8f69a?country=US" target="_blank" rel="noopener" aria-label="View Clutch City Cluckers menu on InstaFoods (opens in a new tab)">View menu</a>
+                <a class="fv-claim" href="https://instafoods.us/foods/claim/catalog_store_7fda949c78d94a8b49a8f69a" target="_blank" rel="noopener" aria-label="Claim this store: Clutch City Cluckers on InstaFoods (opens in a new tab)">Claim this store</a>
+              </div>
+            </article>
+            <article class="fv-card" data-fv-type="restaurant" data-fv-search="dimassi&#x27;s mediterranean buffet restaurant · mediterranean buffet">
+              <div class="fv-card-top"><span class="fv-mono" aria-hidden="true">DM</span><h3>Dimassi&#x27;s Mediterranean Buffet</h3></div>
+              <p class="fv-cuisine">Restaurant · Mediterranean buffet</p>
+              <div class="fv-meta"><span class="fv-items">43 menu items</span><span class="fv-status">Ordering setup pending</span></div>
+              <div class="fv-actions">
+                <a class="fv-view" href="https://instafoods.us/foods/stores/catalog_store_ae1ef3d964a0606addb718dc?country=US" target="_blank" rel="noopener" aria-label="View Dimassi&#x27;s Mediterranean Buffet menu on InstaFoods (opens in a new tab)">View menu</a>
+                <a class="fv-claim" href="https://instafoods.us/foods/claim/catalog_store_ae1ef3d964a0606addb718dc" target="_blank" rel="noopener" aria-label="Claim this store: Dimassi&#x27;s Mediterranean Buffet on InstaFoods (opens in a new tab)">Claim this store</a>
+              </div>
+            </article>
+            <article class="fv-card" data-fv-type="restaurant" data-fv-search="fadi&#x27;s mediterranean grill - galleria restaurant · mediterranean / lebanese">
+              <div class="fv-card-top"><span class="fv-mono" aria-hidden="true">FM</span><h3>Fadi&#x27;s Mediterranean Grill - Galleria</h3></div>
+              <p class="fv-cuisine">Restaurant · Mediterranean / Lebanese</p>
+              <div class="fv-meta"><span class="fv-items">161 menu items</span><span class="fv-status">Ordering setup pending</span></div>
+              <div class="fv-actions">
+                <a class="fv-view" href="https://instafoods.us/foods/stores/catalog_store_3f32c385b45d5150c1fed388?country=US" target="_blank" rel="noopener" aria-label="View Fadi&#x27;s Mediterranean Grill - Galleria menu on InstaFoods (opens in a new tab)">View menu</a>
+                <a class="fv-claim" href="https://instafoods.us/foods/claim/catalog_store_3f32c385b45d5150c1fed388" target="_blank" rel="noopener" aria-label="Claim this store: Fadi&#x27;s Mediterranean Grill - Galleria on InstaFoods (opens in a new tab)">Claim this store</a>
+              </div>
+            </article>
+            <article class="fv-card" data-fv-type="restaurant" data-fv-search="fadi&#x27;s mediterranean grill - telfair restaurant · mediterranean, lebanese">
+              <div class="fv-card-top"><span class="fv-mono" aria-hidden="true">FM</span><h3>Fadi&#x27;s Mediterranean Grill - Telfair</h3></div>
+              <p class="fv-cuisine">Restaurant · Mediterranean, Lebanese</p>
+              <div class="fv-meta"><span class="fv-items">162 menu items</span><span class="fv-status">Ordering setup pending</span></div>
+              <div class="fv-actions">
+                <a class="fv-view" href="https://instafoods.us/foods/stores/catalog_store_3a6b06f8a3b271a85424ddbb?country=US" target="_blank" rel="noopener" aria-label="View Fadi&#x27;s Mediterranean Grill - Telfair menu on InstaFoods (opens in a new tab)">View menu</a>
+                <a class="fv-claim" href="https://instafoods.us/foods/claim/catalog_store_3a6b06f8a3b271a85424ddbb" target="_blank" rel="noopener" aria-label="Claim this store: Fadi&#x27;s Mediterranean Grill - Telfair on InstaFoods (opens in a new tab)">Claim this store</a>
+              </div>
+            </article>
+            <article class="fv-card" data-fv-type="restaurant" data-fv-search="fadi&#x27;s meyerland mediterranean grill restaurant · lebanese-mediterranean">
+              <div class="fv-card-top"><span class="fv-mono" aria-hidden="true">FM</span><h3>Fadi&#x27;s Meyerland Mediterranean Grill</h3></div>
+              <p class="fv-cuisine">Restaurant · Lebanese-Mediterranean</p>
+              <div class="fv-meta"><span class="fv-items">122 menu items</span><span class="fv-status">Ordering setup pending</span></div>
+              <div class="fv-actions">
+                <a class="fv-view" href="https://instafoods.us/foods/stores/catalog_store_baf8ff35be06127f1aaf7d99?country=US" target="_blank" rel="noopener" aria-label="View Fadi&#x27;s Meyerland Mediterranean Grill menu on InstaFoods (opens in a new tab)">View menu</a>
+                <a class="fv-claim" href="https://instafoods.us/foods/claim/catalog_store_baf8ff35be06127f1aaf7d99" target="_blank" rel="noopener" aria-label="Claim this store: Fadi&#x27;s Meyerland Mediterranean Grill on InstaFoods (opens in a new tab)">Claim this store</a>
+              </div>
+            </article>
+            <article class="fv-card" data-fv-type="restaurant" data-fv-search="fanoosh biryani &amp; burger restaurant · american fusion indian; burgers and biryani">
+              <div class="fv-card-top"><span class="fv-mono" aria-hidden="true">FB</span><h3>Fanoosh Biryani &amp; Burger</h3></div>
+              <p class="fv-cuisine">Restaurant · American Fusion Indian; burgers and biryani</p>
+              <div class="fv-meta"><span class="fv-items">91 menu items</span><span class="fv-status">Ordering setup pending</span></div>
+              <div class="fv-actions">
+                <a class="fv-view" href="https://instafoods.us/foods/stores/catalog_store_2a1d3df8b747ae9e1bf79739?country=US" target="_blank" rel="noopener" aria-label="View Fanoosh Biryani &amp; Burger menu on InstaFoods (opens in a new tab)">View menu</a>
+                <a class="fv-claim" href="https://instafoods.us/foods/claim/catalog_store_2a1d3df8b747ae9e1bf79739" target="_blank" rel="noopener" aria-label="Claim this store: Fanoosh Biryani &amp; Burger on InstaFoods (opens in a new tab)">Claim this store</a>
+              </div>
+            </article>
+            <article class="fv-card" data-fv-type="restaurant" data-fv-search="flip n dip burger restaurant · american burgers, wings, and loaded fries">
+              <div class="fv-card-top"><span class="fv-mono" aria-hidden="true">FN</span><h3>Flip N Dip Burger</h3></div>
+              <p class="fv-cuisine">Restaurant · American burgers, wings, and loaded fries</p>
+              <div class="fv-meta"><span class="fv-items">40 menu items</span><span class="fv-status">Ordering setup pending</span></div>
+              <div class="fv-actions">
+                <a class="fv-view" href="https://instafoods.us/foods/stores/catalog_store_28c60afcd5139b0c195c4da7?country=US" target="_blank" rel="noopener" aria-label="View Flip N Dip Burger menu on InstaFoods (opens in a new tab)">View menu</a>
+                <a class="fv-claim" href="https://instafoods.us/foods/claim/catalog_store_28c60afcd5139b0c195c4da7" target="_blank" rel="noopener" aria-label="Claim this store: Flip N Dip Burger on InstaFoods (opens in a new tab)">Claim this store</a>
+              </div>
+            </article>
+            <article class="fv-card" data-fv-type="restaurant" data-fv-search="gyro hut restaurant · mediterranean / middle eastern / greek">
+              <div class="fv-card-top"><span class="fv-mono" aria-hidden="true">GH</span><h3>Gyro Hut</h3></div>
+              <p class="fv-cuisine">Restaurant · Mediterranean / Middle Eastern / Greek</p>
+              <div class="fv-meta"><span class="fv-items">119 menu items</span><span class="fv-status">Ordering setup pending</span></div>
+              <div class="fv-actions">
+                <a class="fv-view" href="https://instafoods.us/foods/stores/catalog_store_732dbf53f86a6dd61676d5f8?country=US" target="_blank" rel="noopener" aria-label="View Gyro Hut menu on InstaFoods (opens in a new tab)">View menu</a>
+                <a class="fv-claim" href="https://instafoods.us/foods/claim/catalog_store_732dbf53f86a6dd61676d5f8" target="_blank" rel="noopener" aria-label="Claim this store: Gyro Hut on InstaFoods (opens in a new tab)">Claim this store</a>
+              </div>
+            </article>
+            <article class="fv-card" data-fv-type="restaurant" data-fv-search="gyro king restaurant · mediterranean / middle eastern / gyros">
+              <div class="fv-card-top"><span class="fv-mono" aria-hidden="true">GK</span><h3>Gyro King</h3></div>
+              <p class="fv-cuisine">Restaurant · Mediterranean / Middle Eastern / Gyros</p>
+              <div class="fv-meta"><span class="fv-items">56 menu items</span><span class="fv-status">Ordering setup pending</span></div>
+              <div class="fv-actions">
+                <a class="fv-view" href="https://instafoods.us/foods/stores/catalog_store_a36149e9ee963381920a3db7?country=US" target="_blank" rel="noopener" aria-label="View Gyro King menu on InstaFoods (opens in a new tab)">View menu</a>
+                <a class="fv-claim" href="https://instafoods.us/foods/claim/catalog_store_a36149e9ee963381920a3db7" target="_blank" rel="noopener" aria-label="Claim this store: Gyro King on InstaFoods (opens in a new tab)">Claim this store</a>
+              </div>
+            </article>
+            <article class="fv-card" data-fv-type="restaurant" data-fv-search="gyro king restaurant · mediterranean and south asian">
+              <div class="fv-card-top"><span class="fv-mono" aria-hidden="true">GK</span><h3>Gyro King</h3></div>
+              <p class="fv-cuisine">Restaurant · Mediterranean and South Asian</p>
+              <div class="fv-meta"><span class="fv-items">111 menu items</span><span class="fv-status">Ordering setup pending</span></div>
+              <div class="fv-actions">
+                <a class="fv-view" href="https://instafoods.us/foods/stores/catalog_store_f2dbe769c4190183ffc74667?country=US" target="_blank" rel="noopener" aria-label="View Gyro King menu on InstaFoods (opens in a new tab)">View menu</a>
+                <a class="fv-claim" href="https://instafoods.us/foods/claim/catalog_store_f2dbe769c4190183ffc74667" target="_blank" rel="noopener" aria-label="Claim this store: Gyro King on InstaFoods (opens in a new tab)">Claim this store</a>
+              </div>
+            </article>
+            <article class="fv-card" data-fv-type="restaurant" data-fv-search="homebase pizza restaurant · italian / pizza">
+              <div class="fv-card-top"><span class="fv-mono" aria-hidden="true">HP</span><h3>Homebase Pizza</h3></div>
+              <p class="fv-cuisine">Restaurant · Italian / Pizza</p>
+              <div class="fv-meta"><span class="fv-items">20 menu items</span><span class="fv-status">Ordering setup pending</span></div>
+              <div class="fv-actions">
+                <a class="fv-view" href="https://instafoods.us/foods/stores/catalog_store_d613df117de0308454d6c2ab?country=US" target="_blank" rel="noopener" aria-label="View Homebase Pizza menu on InstaFoods (opens in a new tab)">View menu</a>
+                <a class="fv-claim" href="https://instafoods.us/foods/claim/catalog_store_d613df117de0308454d6c2ab" target="_blank" rel="noopener" aria-label="Claim this store: Homebase Pizza on InstaFoods (opens in a new tab)">Claim this store</a>
+              </div>
+            </article>
+            <article class="fv-card" data-fv-type="restaurant" data-fv-search="levant bbq restaurant · halal texas barbecue / levantine mediterranean">
+              <div class="fv-card-top"><span class="fv-mono" aria-hidden="true">LB</span><h3>Levant BBQ</h3></div>
+              <p class="fv-cuisine">Restaurant · Halal Texas barbecue / Levantine Mediterranean</p>
+              <div class="fv-meta"><span class="fv-items">57 menu items</span><span class="fv-status">Ordering setup pending</span></div>
+              <div class="fv-actions">
+                <a class="fv-view" href="https://instafoods.us/foods/stores/catalog_store_cf21ada1dc717ba15c3c47af?country=US" target="_blank" rel="noopener" aria-label="View Levant BBQ menu on InstaFoods (opens in a new tab)">View menu</a>
+                <a class="fv-claim" href="https://instafoods.us/foods/claim/catalog_store_cf21ada1dc717ba15c3c47af" target="_blank" rel="noopener" aria-label="Claim this store: Levant BBQ on InstaFoods (opens in a new tab)">Claim this store</a>
+              </div>
+            </article>
+            <article class="fv-card" data-fv-type="restaurant" data-fv-search="mai colachi restaurant · pakistani / indian">
+              <div class="fv-card-top"><span class="fv-mono" aria-hidden="true">MC</span><h3>Mai Colachi</h3></div>
+              <p class="fv-cuisine">Restaurant · Pakistani / Indian</p>
+              <div class="fv-meta"><span class="fv-items">237 menu items</span><span class="fv-status">Ordering setup pending</span></div>
+              <div class="fv-actions">
+                <a class="fv-view" href="https://instafoods.us/foods/stores/catalog_store_241f49aa8c4bfb260ade0182?country=US" target="_blank" rel="noopener" aria-label="View Mai Colachi menu on InstaFoods (opens in a new tab)">View menu</a>
+                <a class="fv-claim" href="https://instafoods.us/foods/claim/catalog_store_241f49aa8c4bfb260ade0182" target="_blank" rel="noopener" aria-label="Claim this store: Mai Colachi on InstaFoods (opens in a new tab)">Claim this store</a>
+              </div>
+            </article>
+            <article class="fv-card" data-fv-type="restaurant" data-fv-search="main bird hot chicken restaurant · nashville hot chicken / southern american">
+              <div class="fv-card-top"><span class="fv-mono" aria-hidden="true">MB</span><h3>Main Bird Hot Chicken</h3></div>
+              <p class="fv-cuisine">Restaurant · Nashville hot chicken / Southern American</p>
+              <div class="fv-meta"><span class="fv-items">57 menu items</span><span class="fv-status">Ordering setup pending</span></div>
+              <div class="fv-actions">
+                <a class="fv-view" href="https://instafoods.us/foods/stores/catalog_store_170e4cbdf3a00c0bbb75cca2?country=US" target="_blank" rel="noopener" aria-label="View Main Bird Hot Chicken menu on InstaFoods (opens in a new tab)">View menu</a>
+                <a class="fv-claim" href="https://instafoods.us/foods/claim/catalog_store_170e4cbdf3a00c0bbb75cca2" target="_blank" rel="noopener" aria-label="Claim this store: Main Bird Hot Chicken on InstaFoods (opens in a new tab)">Claim this store</a>
+              </div>
+            </article>
+            <article class="fv-card" data-fv-type="home_chef" data-fv-search="naz home made home chef · pakistani">
+              <div class="fv-card-top"><span class="fv-mono" aria-hidden="true">NH</span><h3>Naz Home Made</h3></div>
+              <p class="fv-cuisine">Home chef · Pakistani</p>
+              <div class="fv-meta"><span class="fv-items">16 menu items</span><span class="fv-status">Ordering setup pending</span></div>
+              <div class="fv-actions">
+                <a class="fv-view" href="https://instafoods.us/foods/stores/catalog_store_b8271efe55ab6189bc74a5f1?country=US" target="_blank" rel="noopener" aria-label="View Naz Home Made menu on InstaFoods (opens in a new tab)">View menu</a>
+                <a class="fv-claim" href="https://instafoods.us/foods/claim/catalog_store_b8271efe55ab6189bc74a5f1" target="_blank" rel="noopener" aria-label="Claim this store: Naz Home Made on InstaFoods (opens in a new tab)">Claim this store</a>
+              </div>
+            </article>
+            <article class="fv-card" data-fv-type="home_chef" data-fv-search="platr meals home chef · halal chef-made meal prep">
+              <div class="fv-card-top"><span class="fv-mono" aria-hidden="true">PM</span><h3>Platr Meals</h3></div>
+              <p class="fv-cuisine">Home chef · Halal chef-made meal prep</p>
+              <div class="fv-meta"><span class="fv-items">51 menu items</span><span class="fv-status">Ordering setup pending</span></div>
+              <div class="fv-actions">
+                <a class="fv-view" href="https://instafoods.us/foods/stores/catalog_store_6e54d1d84e67c96f0524e71f?country=US" target="_blank" rel="noopener" aria-label="View Platr Meals menu on InstaFoods (opens in a new tab)">View menu</a>
+                <a class="fv-claim" href="https://instafoods.us/foods/claim/catalog_store_6e54d1d84e67c96f0524e71f" target="_blank" rel="noopener" aria-label="Claim this store: Platr Meals on InstaFoods (opens in a new tab)">Claim this store</a>
+              </div>
+            </article>
+            <article class="fv-card" data-fv-type="restaurant" data-fv-search="sami&#x27;s gyro house restaurant · halal, mediterranean, greek, middle eastern, american">
+              <div class="fv-card-top"><span class="fv-mono" aria-hidden="true">SG</span><h3>Sami&#x27;s Gyro House</h3></div>
+              <p class="fv-cuisine">Restaurant · Halal, Mediterranean, Greek, Middle Eastern, American</p>
+              <div class="fv-meta"><span class="fv-items">93 menu items</span><span class="fv-status">Ordering setup pending</span></div>
+              <div class="fv-actions">
+                <a class="fv-view" href="https://instafoods.us/foods/stores/catalog_store_682e337129338b05605bb14a?country=US" target="_blank" rel="noopener" aria-label="View Sami&#x27;s Gyro House menu on InstaFoods (opens in a new tab)">View menu</a>
+                <a class="fv-claim" href="https://instafoods.us/foods/claim/catalog_store_682e337129338b05605bb14a" target="_blank" rel="noopener" aria-label="Claim this store: Sami&#x27;s Gyro House on InstaFoods (opens in a new tab)">Claim this store</a>
+              </div>
+            </article>
+            <article class="fv-card" data-fv-type="home_chef" data-fv-search="savory homemade cuisine home chef · pakistani and indian home-cooked cuisine">
+              <div class="fv-card-top"><span class="fv-mono" aria-hidden="true">SH</span><h3>Savory Homemade Cuisine</h3></div>
+              <p class="fv-cuisine">Home chef · Pakistani and Indian home-cooked cuisine</p>
+              <div class="fv-meta"><span class="fv-items">37 menu items</span><span class="fv-status">Ordering setup pending</span></div>
+              <div class="fv-actions">
+                <a class="fv-view" href="https://instafoods.us/foods/stores/catalog_store_1ee0fc54ab1c08ded88c4383?country=US" target="_blank" rel="noopener" aria-label="View Savory Homemade Cuisine menu on InstaFoods (opens in a new tab)">View menu</a>
+                <a class="fv-claim" href="https://instafoods.us/foods/claim/catalog_store_1ee0fc54ab1c08ded88c4383" target="_blank" rel="noopener" aria-label="Claim this store: Savory Homemade Cuisine on InstaFoods (opens in a new tab)">Claim this store</a>
+              </div>
+            </article>
+            <article class="fv-card" data-fv-type="restaurant" data-fv-search="tara grill &amp; cafe restaurant · pakistani, indian, american">
+              <div class="fv-card-top"><span class="fv-mono" aria-hidden="true">TG</span><h3>Tara Grill &amp; Cafe</h3></div>
+              <p class="fv-cuisine">Restaurant · Pakistani, Indian, American</p>
+              <div class="fv-meta"><span class="fv-items">172 menu items</span><span class="fv-status">Ordering setup pending</span></div>
+              <div class="fv-actions">
+                <a class="fv-view" href="https://instafoods.us/foods/stores/catalog_store_4ead257be5d56a7abc6307a3?country=US" target="_blank" rel="noopener" aria-label="View Tara Grill &amp; Cafe menu on InstaFoods (opens in a new tab)">View menu</a>
+                <a class="fv-claim" href="https://instafoods.us/foods/claim/catalog_store_4ead257be5d56a7abc6307a3" target="_blank" rel="noopener" aria-label="Claim this store: Tara Grill &amp; Cafe on InstaFoods (opens in a new tab)">Claim this store</a>
+              </div>
+            </article>
+            <article class="fv-card" data-fv-type="restaurant" data-fv-search="tempura kabob grill restaurant · pakistani, indian, asian-fusion, bbq, biryani, curry">
+              <div class="fv-card-top"><span class="fv-mono" aria-hidden="true">TK</span><h3>Tempura Kabob Grill</h3></div>
+              <p class="fv-cuisine">Restaurant · Pakistani, Indian, Asian-fusion, BBQ, Biryani, Curry</p>
+              <div class="fv-meta"><span class="fv-items">110 menu items</span><span class="fv-status">Ordering setup pending</span></div>
+              <div class="fv-actions">
+                <a class="fv-view" href="https://instafoods.us/foods/stores/catalog_store_05b5bd193a78b0e5fa9a2938?country=US" target="_blank" rel="noopener" aria-label="View Tempura Kabob Grill menu on InstaFoods (opens in a new tab)">View menu</a>
+                <a class="fv-claim" href="https://instafoods.us/foods/claim/catalog_store_05b5bd193a78b0e5fa9a2938" target="_blank" rel="noopener" aria-label="Claim this store: Tempura Kabob Grill on InstaFoods (opens in a new tab)">Claim this store</a>
+              </div>
+            </article>
+            <article class="fv-card" data-fv-type="restaurant" data-fv-search="thai halal bistro restaurant · thai">
+              <div class="fv-card-top"><span class="fv-mono" aria-hidden="true">TH</span><h3>Thai Halal Bistro</h3></div>
+              <p class="fv-cuisine">Restaurant · Thai</p>
+              <div class="fv-meta"><span class="fv-items">114 menu items</span><span class="fv-status">Ordering setup pending</span></div>
+              <div class="fv-actions">
+                <a class="fv-view" href="https://instafoods.us/foods/stores/catalog_store_d3178de94f4dafa9c7b6a76c?country=US" target="_blank" rel="noopener" aria-label="View Thai Halal Bistro menu on InstaFoods (opens in a new tab)">View menu</a>
+                <a class="fv-claim" href="https://instafoods.us/foods/claim/catalog_store_d3178de94f4dafa9c7b6a76c" target="_blank" rel="noopener" aria-label="Claim this store: Thai Halal Bistro on InstaFoods (opens in a new tab)">Claim this store</a>
+              </div>
+            </article>
+            <article class="fv-card" data-fv-type="restaurant" data-fv-search="the kebab shop restaurant · mediterranean / middle eastern">
+              <div class="fv-card-top"><span class="fv-mono" aria-hidden="true">TK</span><h3>The Kebab Shop</h3></div>
+              <p class="fv-cuisine">Restaurant · Mediterranean / Middle Eastern</p>
+              <div class="fv-meta"><span class="fv-items">55 menu items</span><span class="fv-status">Ordering setup pending</span></div>
+              <div class="fv-actions">
+                <a class="fv-view" href="https://instafoods.us/foods/stores/catalog_store_9d4bc99e1fc9bc6dc5aeb48a?country=US" target="_blank" rel="noopener" aria-label="View The Kebab Shop menu on InstaFoods (opens in a new tab)">View menu</a>
+                <a class="fv-claim" href="https://instafoods.us/foods/claim/catalog_store_9d4bc99e1fc9bc6dc5aeb48a" target="_blank" rel="noopener" aria-label="Claim this store: The Kebab Shop on InstaFoods (opens in a new tab)">Claim this store</a>
+              </div>
+            </article>
+            <article class="fv-card" data-fv-type="restaurant" data-fv-search="the port of peri peri restaurant · portuguese-south african peri peri chicken">
+              <div class="fv-card-top"><span class="fv-mono" aria-hidden="true">TP</span><h3>The Port of Peri Peri</h3></div>
+              <p class="fv-cuisine">Restaurant · Portuguese-South African peri peri chicken</p>
+              <div class="fv-meta"><span class="fv-items">72 menu items</span><span class="fv-status">Ordering setup pending</span></div>
+              <div class="fv-actions">
+                <a class="fv-view" href="https://instafoods.us/foods/stores/catalog_store_2a836df201b2634cb050a4f9?country=US" target="_blank" rel="noopener" aria-label="View The Port of Peri Peri menu on InstaFoods (opens in a new tab)">View menu</a>
+                <a class="fv-claim" href="https://instafoods.us/foods/claim/catalog_store_2a836df201b2634cb050a4f9" target="_blank" rel="noopener" aria-label="Claim this store: The Port of Peri Peri on InstaFoods (opens in a new tab)">Claim this store</a>
+              </div>
+            </article>
+            <article class="fv-card" data-fv-type="restaurant" data-fv-search="time pizza restaurant · halal pizza, turkish/mediterranean kebabs">
+              <div class="fv-card-top"><span class="fv-mono" aria-hidden="true">TP</span><h3>Time Pizza</h3></div>
+              <p class="fv-cuisine">Restaurant · Halal pizza, Turkish/Mediterranean kebabs</p>
+              <div class="fv-meta"><span class="fv-items">44 menu items</span><span class="fv-status">Ordering setup pending</span></div>
+              <div class="fv-actions">
+                <a class="fv-view" href="https://instafoods.us/foods/stores/catalog_store_51219d57fa67ab384249a035?country=US" target="_blank" rel="noopener" aria-label="View Time Pizza menu on InstaFoods (opens in a new tab)">View menu</a>
+                <a class="fv-claim" href="https://instafoods.us/foods/claim/catalog_store_51219d57fa67ab384249a035" target="_blank" rel="noopener" aria-label="Claim this store: Time Pizza on InstaFoods (opens in a new tab)">Claim this store</a>
+              </div>
+            </article>
+            <article class="fv-card" data-fv-type="restaurant" data-fv-search="urban bird hot chicken restaurant · nashville hot chicken / american">
+              <div class="fv-card-top"><span class="fv-mono" aria-hidden="true">UB</span><h3>Urban Bird Hot Chicken</h3></div>
+              <p class="fv-cuisine">Restaurant · Nashville hot chicken / American</p>
+              <div class="fv-meta"><span class="fv-items">75 menu items</span><span class="fv-status">Ordering setup pending</span></div>
+              <div class="fv-actions">
+                <a class="fv-view" href="https://instafoods.us/foods/stores/catalog_store_2ce548377c76b515b6d62fa7?country=US" target="_blank" rel="noopener" aria-label="View Urban Bird Hot Chicken menu on InstaFoods (opens in a new tab)">View menu</a>
+                <a class="fv-claim" href="https://instafoods.us/foods/claim/catalog_store_2ce548377c76b515b6d62fa7" target="_blank" rel="noopener" aria-label="Claim this store: Urban Bird Hot Chicken on InstaFoods (opens in a new tab)">Claim this store</a>
+              </div>
+            </article>
+            <article class="fv-card" data-fv-type="restaurant" data-fv-search="urban skillet restaurant · american, burgers, wings">
+              <div class="fv-card-top"><span class="fv-mono" aria-hidden="true">US</span><h3>Urban Skillet</h3></div>
+              <p class="fv-cuisine">Restaurant · American, burgers, wings</p>
+              <div class="fv-meta"><span class="fv-items">56 menu items</span><span class="fv-status">Ordering setup pending</span></div>
+              <div class="fv-actions">
+                <a class="fv-view" href="https://instafoods.us/foods/stores/catalog_store_817fea0f9df4a7ed2ed42eca?country=US" target="_blank" rel="noopener" aria-label="View Urban Skillet menu on InstaFoods (opens in a new tab)">View menu</a>
+                <a class="fv-claim" href="https://instafoods.us/foods/claim/catalog_store_817fea0f9df4a7ed2ed42eca" target="_blank" rel="noopener" aria-label="Claim this store: Urban Skillet on InstaFoods (opens in a new tab)">Claim this store</a>
+              </div>
+            </article>
+            <article class="fv-card" data-fv-type="restaurant" data-fv-search="wingbay restaurant · cajun-american wings and fried chicken">
+              <div class="fv-card-top"><span class="fv-mono" aria-hidden="true">W</span><h3>Wingbay</h3></div>
+              <p class="fv-cuisine">Restaurant · Cajun-American wings and fried chicken</p>
+              <div class="fv-meta"><span class="fv-items">51 menu items</span><span class="fv-status">Ordering setup pending</span></div>
+              <div class="fv-actions">
+                <a class="fv-view" href="https://instafoods.us/foods/stores/catalog_store_f27241a4d7cdf6bb9ee3d04b?country=US" target="_blank" rel="noopener" aria-label="View Wingbay menu on InstaFoods (opens in a new tab)">View menu</a>
+                <a class="fv-claim" href="https://instafoods.us/foods/claim/catalog_store_f27241a4d7cdf6bb9ee3d04b" target="_blank" rel="noopener" aria-label="Claim this store: Wingbay on InstaFoods (opens in a new tab)">Claim this store</a>
+              </div>
+            </article>
+            <article class="fv-card" data-fv-type="restaurant" data-fv-search="wingbay - royal oaks restaurant · wings, fried chicken, american">
+              <div class="fv-card-top"><span class="fv-mono" aria-hidden="true">W-</span><h3>Wingbay - Royal Oaks</h3></div>
+              <p class="fv-cuisine">Restaurant · Wings, fried chicken, American</p>
+              <div class="fv-meta"><span class="fv-items">51 menu items</span><span class="fv-status">Ordering setup pending</span></div>
+              <div class="fv-actions">
+                <a class="fv-view" href="https://instafoods.us/foods/stores/catalog_store_55deee37a2b426e8f8014810?country=US" target="_blank" rel="noopener" aria-label="View Wingbay - Royal Oaks menu on InstaFoods (opens in a new tab)">View menu</a>
+                <a class="fv-claim" href="https://instafoods.us/foods/claim/catalog_store_55deee37a2b426e8f8014810" target="_blank" rel="noopener" aria-label="Claim this store: Wingbay - Royal Oaks on InstaFoods (opens in a new tab)">Claim this store</a>
+              </div>
+            </article>
+            <article class="fv-card" data-fv-type="restaurant" data-fv-search="wok &amp; karahi restaurant · chinese, indian &amp; pakistani">
+              <div class="fv-card-top"><span class="fv-mono" aria-hidden="true">W&amp;</span><h3>Wok &amp; Karahi</h3></div>
+              <p class="fv-cuisine">Restaurant · Chinese, Indian &amp; Pakistani</p>
+              <div class="fv-meta"><span class="fv-items">83 menu items</span><span class="fv-status">Ordering setup pending</span></div>
+              <div class="fv-actions">
+                <a class="fv-view" href="https://instafoods.us/foods/stores/catalog_store_1b840badd2fa0044ba32ad99?country=US" target="_blank" rel="noopener" aria-label="View Wok &amp; Karahi menu on InstaFoods (opens in a new tab)">View menu</a>
+                <a class="fv-claim" href="https://instafoods.us/foods/claim/catalog_store_1b840badd2fa0044ba32ad99" target="_blank" rel="noopener" aria-label="Claim this store: Wok &amp; Karahi on InstaFoods (opens in a new tab)">Claim this store</a>
+              </div>
+            </article>
+        </div>
+        <div class="fv-empty" id="fvEmpty">
+          <p><strong>No vendor matches that search.</strong><br />Try a different name or cuisine — or open InstaFoods to browse the full live catalog.</p>
+          <p><a class="btn btn-gold btn-sm" href="https://instafoods.us" target="_blank" rel="noopener">Open instafoods.us</a></p>
+        </div>
+
+        <div class="fv-cta">
+          <h3>See them all live on <span class="gold">InstaFoods</span></h3>
+          <p>Browse every restaurant, food truck and home chef, view full menus, and claim your store — free setup, 0% commission, you keep 100% of your sales. Not listed yet? Register your business on InstaFoods and we&rsquo;ll build your store for free.</p>
+          <div class="fv-cta-btns">
+            <a class="btn btn-gold" href="https://instafoods.us" target="_blank" rel="noopener">View all food vendors — instafoods.us</a>
+            <a class="btn btn-outline" href="https://instafoods.us/foods/vendors" target="_blank" rel="noopener">Find &amp; claim your store</a>
+          </div>
+        </div>
+        <p class="fv-note">Vendor list from the InstaFoods United States catalog, checked December 13, 2026. Menus and ordering status are live on instafoods.us.</p>
       </div>
     </section>
 
@@ -3514,6 +4034,7 @@
               <li><a href="https://lone-star-halal-fest-vendor-admin-portal.imikool.chatgpt.site/#checkout" target="_blank" rel="noopener">Checkout</a></li>
               <li><a href="#shop">How Shopping &amp; Checkout Work</a></li>
               <li><a href="#what-is-halal">What is Halal?</a></li>
+              <li><a href="#food-vendors">Food Vendors on InstaFoods</a></li>
               <li><a href="#apply">Vendors</a></li>
               <li><a href="#sponsor">Sponsors</a></li>
               <li><a href="#performer">Performers</a></li>
@@ -4071,6 +4592,46 @@
         }
         wireStrip("deptScroll", "deptPrev", "deptNext");
         wireStrip("brandScroll", "brandPrev", "brandNext");
+      })();
+    </script>
+
+
+    <script>
+      /* Food Vendors directory: search + type filter over the embedded
+         InstaFoods catalog cards (in-memory only). */
+      (function () {
+        var input = document.getElementById("fvSearchInput");
+        var grid = document.getElementById("fvGrid");
+        var count = document.getElementById("fvCount");
+        var empty = document.getElementById("fvEmpty");
+        if (!input || !grid || !count) return;
+        var cards = Array.prototype.slice.call(grid.querySelectorAll(".fv-card"));
+        var buttons = Array.prototype.slice.call(document.querySelectorAll("[data-fv-filter]"));
+        var activeFilter = "all";
+        function apply() {
+          var q = input.value.trim().toLowerCase();
+          var shown = 0;
+          cards.forEach(function (card) {
+            var typeOk = activeFilter === "all" || card.getAttribute("data-fv-type") === activeFilter;
+            var textOk = !q || (card.getAttribute("data-fv-search") || "").indexOf(q) !== -1;
+            var show = typeOk && textOk;
+            card.hidden = !show;
+            if (show) shown += 1;
+          });
+          count.textContent = shown === cards.length
+            ? "Showing all " + cards.length + " food vendors"
+            : "Showing " + shown + " of " + cards.length + " food vendors";
+          if (empty) empty.classList.toggle("show", shown === 0);
+        }
+        input.addEventListener("input", apply);
+        buttons.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            activeFilter = btn.getAttribute("data-fv-filter");
+            buttons.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+            apply();
+          });
+        });
+        apply();
       })();
     </script>
 
