@@ -98,5 +98,31 @@
       "itemsAdded": 0,
       "itemsRemoved": 0
     }
+  },
+  {
+    "lastAttemptAt": "2026-12-14T11:10:15Z",
+    "lastSuccessAt": null,
+    "lastResult": "snapshot_updated",
+    "sourceRevision": "r-b3a3d0751148875f14ea8ec0f7e99e8074a37d26f0fab69a691b5ad57021311f",
+    "counts": {
+      "stores": 69,
+      "restaurants": 64,
+      "homeChefs": 5,
+      "menuItems": 5580,
+      "itemPhotos": 3380,
+      "logos": 69,
+      "covers": 69,
+      "setupPending": 69
+    },
+    "changed": true,
+    "sourceMode": "explicit_verified_snapshot",
+    "error": null,
+    "lastRunUrl": "https://github.com/imikool/lonestarhalalfest/actions/runs/49272585598",
+    "changes": {
+      "storesAdded": 0,
+      "storesRemoved": 0,
+      "itemsAdded": 0,
+      "itemsRemoved": 0
+    }
   }
 ]
