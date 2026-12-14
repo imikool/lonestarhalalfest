@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "sourceUrl": "https://instafoods.us/api/foods/catalog/public",
+  "enabled": true,
+  "schedule": "17 * * * *",
+  "timezone": "Etc/UTC",
+  "lastAttemptAt": "2026-12-14T09:15:13Z",
+  "nextExpectedRunAt": "2026-12-14T09:17:00Z",
+  "statusUrl": "https://lonestarhalalfest.com/data/instafoods-sync-status.json",
+  "logUrl": "https://lonestarhalalfest.com/data/instafoods-sync-log.json",
+  "lastRunUrl": "https://github.com/imikool/lonestarhalalfest/actions/runs/49252151419",
+  "lastResult": "failed",
+  "changed": false,
+  "error": "Canonical public feed HTTP403"
+}
