@@ -131,8 +131,10 @@ def run(root: Path) -> int:
     previous = json.loads(read_bounded(status_file, 2_000_000)) if status_file.exists() else {}
     if not isinstance(previous, dict):
         raise ValueError("Invalid existing synchronization status")
-    if previous.get("appliedSnapshotSha256") == manifest["snapshotSha256"]:
-        # Existing run records the blocked/paused state, without fetching or reapplying.
+    renderer_hash = hashlib.sha256(Path(sync.__file__).read_bytes()).hexdigest()
+    if (previous.get("appliedSnapshotSha256") == manifest["snapshotSha256"]
+            and previous.get("appliedRendererSha256") == renderer_hash):
+        # Unchanged snapshots/templates retain blocked state without any source GET.
         return sync.run(root)
 
     with tempfile.TemporaryDirectory(prefix="muse-verified-food-snapshot-") as temporary:
@@ -149,6 +151,7 @@ def run(root: Path) -> int:
             or status.get("counts") != manifest["counts"]):
         raise ValueError("Snapshot runner did not confirm successful matching application")
     status["appliedSnapshotSha256"] = manifest["snapshotSha256"]
+    status["appliedRendererSha256"] = renderer_hash
     status["snapshotManifestPath"] = MANIFEST_PATH
     sync.write_atomic(status_file, status)
     return 0

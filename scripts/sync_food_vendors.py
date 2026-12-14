@@ -234,7 +234,7 @@ def render_directory(data, checked_at):
           <span class="fv-stat"><strong>{counts['homeChefs']:,}</strong> home chefs</span>
           <span class="fv-stat"><strong>{counts['menuItems']:,}</strong> menu items</span>
           <span class="fv-stat"><strong>0%</strong> commission</span>
-          <span class="fv-stat"><strong>$4.99</strong> US delivery fee</span>
+          <span class="fv-stat"><strong>$4.99</strong> US customer service fee</span>
         </div>
         <div class="fv-tools">
           <div class="fv-search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><label class="visually-hidden" for="fvSearchInput">Search restaurants, cuisine or food</label><input type="search" id="fvSearchInput" placeholder="Search restaurants or food" autocomplete="off" /></div>
@@ -245,7 +245,7 @@ def render_directory(data, checked_at):
 {chr(10).join(cards)}
         </div>
         <div class="fv-empty" id="fvEmpty"><p><strong>No vendor matches that search.</strong><br />Try another restaurant, cuisine or food.</p><p><a class="btn btn-gold btn-sm" href="https://instafoods.us" target="_blank" rel="noopener">Open InstaFoods</a></p></div>
-        <div class="fv-cta"><h3>See them all live on <span class="gold">InstaFoods</span></h3><p>View complete menus with current names, prices and product photos. Free setup, 0% commission and a flat $4.99 US delivery fee. Ordering stays unavailable until the store is claimed, verified and activated.</p><div class="fv-cta-btns"><a class="btn btn-gold" href="https://instafoods.us" target="_blank" rel="noopener">View all food vendors</a><a class="btn btn-outline" href="https://instafoods.us/foods/vendors" target="_blank" rel="noopener">Find &amp; claim your store</a></div></div>
+        <div class="fv-cta"><h3>See them all live on <span class="gold">InstaFoods</span></h3><p>View complete menus with current names, prices and product photos. Free setup, 0% commission and a flat $4.99 US customer service fee. Ordering stays unavailable until the store is claimed, verified and activated.</p><div class="fv-cta-btns"><a class="btn btn-gold" href="https://instafoods.us" target="_blank" rel="noopener">View all food vendors</a><a class="btn btn-outline" href="https://instafoods.us/foods/vendors" target="_blank" rel="noopener">Find &amp; claim your store</a></div></div>
         <p class="fv-note">Catalog checked <time datetime="{esc(checked_at)}">{esc(checked_at.replace('T', ' ').replace('Z', ' UTC'))}</time>. Menu links open the current InstaFoods listing.</p>
       </div>
     </section>'''
@@ -260,14 +260,22 @@ def apply_snapshot(root, data, checked_at):
         validate(previous)
     delta = reconcile_delta(previous, data, original)
     same = previous is not None and public_digest(previous) == public_digest(data)
-    if not same:
-        start, end = region(original)
-        updated = original[:start] + render_directory(data, checked_at) + original[end:]
-        if outside_digest(original) != outside_digest(updated):
-            raise ValueError("Changes escaped the Food Vendors section")
+    start, end = region(original)
+    rendered_at = checked_at
+    if same:
+        # Template-only releases retain the snapshot's existing displayed timestamp.
+        prior_time = re.search(r'<time datetime="([^"]+)"', original[start:end])
+        if prior_time:
+            rendered_at = prior_time.group(1)
+    updated = original[:start] + render_directory(data, rendered_at) + original[end:]
+    section_changed = updated != original
+    if outside_digest(original) != outside_digest(updated):
+        raise ValueError("Changes escaped the Food Vendors section")
+    if section_changed:
         page.write_text(updated)
+    if not same:
         write_atomic(root / CACHE_PATH, data)  # Preserve every public field and menu record.
-    return {"changed": not same, "counts": counts, "delta": delta,
+    return {"changed": not same or section_changed, "counts": counts, "delta": delta,
             "sourceRevision": data["revision"], "sourceGeneratedAt": data["generatedAt"],
             "contentSha256": public_digest(data), "outsideFoodVendorsSha256": outside_digest(original)}
 
