@@ -201,6 +201,124 @@ def reconcile_delta(previous, latest, existing_html):
     }
 
 
+# Only the visitor browser reads the feed. The verified HTML remains the fallback.
+BROWSER_REFRESH = r'''<script>
+(function () {
+  'use strict';
+  const root=document.getElementById('food-vendors'), grid=root.querySelector('#fvGrid');
+  const note=root.querySelector('.fv-note'), stamp=note.querySelector('time');
+  const stats=root.querySelectorAll('.fv-stat strong'), input=root.querySelector('#fvSearchInput');
+  const info=document.createElement('span');
+  note.append(info);
+  const hour=3600000;
+  let busy=false, timer, due=0, failures=0, lastGood=0, dynamic=false;
+  const checked=value=>{if(!value)throw Error('Incomplete public catalog')};
+  const label=v=>typeof v==='string'&&v.trim();
+  function validate(d){
+    checked(d.apiVersion===1&&d.readOnly===true&&d.dataSource==='live_shared_catalog'&&label(d.revision));
+    checked(Array.isArray(d.stores)&&d.stores.length&&d.counts);
+    const ids=new Set(),items=new Set(),branches=new Set();
+    const counts={stores:0,restaurants:0,homeChefs:0,menuItems:0,itemPhotos:0,logos:0,covers:0,setupPending:0};
+    for(const s of d.stores){
+      checked(/^catalog_store_[a-zA-Z0-9_-]+$/.test(s.id)&&!ids.has(s.id)&&label(s.name));
+      checked(['restaurant','home_chef'].includes(s.type)&&Array.isArray(s.menu)&&/^[A-Z]{2}$/.test(s.country));
+      checked(typeof s.orderingEnabled==='boolean'&&label(s.status)&&!(s.status==='setup_pending'&&s.orderingEnabled));
+      ids.add(s.id); counts.stores++; counts[s.type==='restaurant'?'restaurants':'homeChefs']++;
+      if(s.logoImage)counts.logos++;if(s.bannerImage)counts.covers++;if(s.status==='setup_pending')counts.setupPending++;
+      if(/^Crypto Burger\b/i.test(s.name)){
+        const key=s.name.toLowerCase().replace(/[^a-z0-9]/g,'');
+        checked(!branches.has(key)&&branches.size<3);branches.add(key);
+      }
+      for(const i of s.menu){
+        checked(/^catalog_item_[a-zA-Z0-9_-]+$/.test(i.id)&&!items.has(i.id)&&label(i.name));
+        checked(i.priceMinor===null||Number.isSafeInteger(i.priceMinor));
+        items.add(i.id);counts.menuItems++;if(i.image)counts.itemPhotos++;
+      }
+    }
+    checked(counts.menuItems>0&&Object.keys(counts).every(k=>counts[k]===d.counts[k]));
+    return counts;
+  }
+  function add(parent,tag,cls,text){
+    const el=document.createElement(tag);if(cls)el.className=cls;
+    if(text!==undefined)el.textContent=text;parent.append(el);return el;
+  }
+  function card(fragment,s){
+    const pending=s.status==='setup_pending', type=s.type==='home_chef'?'Home chef':'Restaurant';
+    const cuisine=type+(s.cuisine?' · '+s.cuisine:'');
+    const article=add(fragment,'article','fv-card');
+    Object.assign(article.dataset,{storeId:s.id,fvType:s.type,sourceStatus:s.status,orderingEnabled:String(s.orderingEnabled),
+      fvSearch:[s.name,cuisine,...s.menu.map(i=>i.name+' '+(i.category||''))].join(' ').toLowerCase()});
+    const top=add(article,'div','fv-card-top'),logo=add(top,'span','fv-logo');
+    if(/^https:\/\/(?:instafoods\.us|instafoods-wjeuyxvz\.manus\.space)\/api\/foods\/catalog\/public-image\?key=public(?:%2F|\/)[a-f0-9]{64}_[\w-]+\.(?:webp|jpe?g|png|gif|avif)$/i.test(s.logoImage)){
+      const img=add(logo,'img');img.width=80;img.height=80;img.alt=s.name+' logo';img.loading='lazy';img.decoding='async';
+      img.onerror=()=>{logo.textContent=s.name[0]};img.src=s.logoImage;
+    }else logo.textContent=s.name[0];
+    add(top,'h3','',s.name);add(article,'p','fv-cuisine',cuisine);
+    const meta=add(article,'div','fv-meta');
+    add(meta,'span','fv-items',s.menu.length.toLocaleString('en-US')+' menu items');
+    add(meta,'span','fv-status',pending?'Ordering setup pending':s.orderingEnabled?'Ordering available':'Ordering unavailable');
+    const actions=add(article,'div','fv-actions');
+    function link(cls,path,text){
+      const a=add(actions,'a',cls,text);a.href='https://instafoods.us/foods/'+path;
+      a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',text+' for '+s.name+' on InstaFoods (opens in a new tab)');
+    }
+    link('fv-view','stores/'+s.id+'?country='+s.country,'View menu');
+    if(pending)link('fv-claim','claim/'+s.id,'Claim this store');
+  }
+  // The original filter keeps references to the embedded cards. Once replaced,
+  // apply the current selection to the new list after its handlers run.
+  function apply(){
+    if(!dynamic)return;
+    const q=input.value.trim().toLowerCase(),type=root.querySelector('[data-fv-filter][aria-pressed=true]')?.dataset.fvFilter||'all';
+    let shown=0;
+    for(const c of grid.children){
+      c.hidden=!(type==='all'||c.dataset.fvType===type)||!c.dataset.fvSearch.includes(q);
+      if(!c.hidden)shown++;
+    }
+    const total=grid.childElementCount;
+    root.querySelector('#fvCount').textContent=(shown===total?'Showing all '+total:'Showing '+shown+' of '+total)+' food vendors';
+    root.querySelector('#fvEmpty').classList.toggle('show',shown===0);
+  }
+  root.addEventListener('input',apply);
+  root.addEventListener('click',e=>{if(e.target.closest('[data-fv-filter]'))apply()});
+  async function refresh(){
+    if(busy)return;
+    busy=true;clearTimeout(timer);
+    const abort=new AbortController(),stop=setTimeout(()=>abort.abort(),25000);
+    try{
+      const res=await fetch('https://instafoods.us/api/foods/catalog/public',{credentials:'omit',cache:'no-store',redirect:'error',signal:abort.signal});
+      checked(res.ok);const d=await res.json(),counts=validate(d);
+      if(root.dataset.catalogRevision!==d.revision){
+        const fragment=document.createDocumentFragment();
+        for(const s of d.stores)card(fragment,s);
+        grid.replaceChildren(fragment);
+        ['stores','restaurants','homeChefs','menuItems'].forEach((k,i)=>stats[i].textContent=counts[k].toLocaleString('en-US'));
+        root.dataset.catalogRevision=d.revision;root.dataset.itemPhotos=counts.itemPhotos;
+        dynamic=true;apply();
+      }
+      lastGood=Date.now();failures=0;
+      const iso=new Date(lastGood).toISOString();
+      stamp.dateTime=iso;stamp.textContent=iso.slice(0,19).replace('T',' ')+' UTC';
+      info.textContent=' Checked on each visit and hourly while open.';
+      root.dataset.refreshState='live';
+    }catch{
+      failures++;
+      info.textContent=lastGood?' Live refresh unavailable. Showing the last verified list.':' Live refresh unavailable. Showing the saved catalog.';
+      root.dataset.refreshState=lastGood?'retained':'snapshot';
+    }finally{
+      clearTimeout(stop);busy=false;
+      const delay=failures?Math.min(hour,60000*2**Math.min(failures-1,6)):hour-Date.now()%hour;
+      due=Date.now()+delay;root.dataset.nextRefresh=new Date(due).toISOString();timer=setTimeout(refresh,delay);
+    }
+  }
+  window.addEventListener('pageshow',e=>{if(e.persisted)refresh()});
+  window.addEventListener('online',()=>{if(failures)refresh()});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()>=due)refresh()});
+  refresh();
+})();
+</script>
+'''
+
 def render_directory(data, checked_at):
     esc = lambda value: html.escape(str(value), quote=True)
     counts = data["counts"]
@@ -247,6 +365,7 @@ def render_directory(data, checked_at):
         <div class="fv-empty" id="fvEmpty"><p><strong>No vendor matches that search.</strong><br />Try another restaurant, cuisine or food.</p><p><a class="btn btn-gold btn-sm" href="https://instafoods.us" target="_blank" rel="noopener">Open InstaFoods</a></p></div>
         <div class="fv-cta"><h3>See them all live on <span class="gold">InstaFoods</span></h3><p>View complete menus with current names, prices and product photos. Free setup, 0% commission and a flat $4.99 US customer service fee. Ordering stays unavailable until the store is claimed, verified and activated.</p><div class="fv-cta-btns"><a class="btn btn-gold" href="https://instafoods.us" target="_blank" rel="noopener">View all food vendors</a><a class="btn btn-outline" href="https://instafoods.us/foods/vendors" target="_blank" rel="noopener">Find &amp; claim your store</a></div></div>
         <p class="fv-note">Catalog checked <time datetime="{esc(checked_at)}">{esc(checked_at.replace('T', ' ').replace('Z', ' UTC'))}</time>. Menu links open the current InstaFoods listing.</p>
+        {BROWSER_REFRESH}
       </div>
     </section>'''
 
