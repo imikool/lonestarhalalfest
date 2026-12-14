@@ -12,7 +12,7 @@ To pause automatic catalog updates, set `enabled` to `false` in `food-vendors-sy
 
 Transient network failures and eligible HTTP errors receive up to3 attempts. HTTP401/403 and other access denials are terminal; no alternate host, credentials or access-control workaround is used. Failed fetches keep the last verified snapshot and record a failure. A second complete canonical read verifies that the source revision has not advanced before an update is confirmed; changing revisions are retried within a bounded window. There is no automatic fallback or alternate feed. An owner-authorized, hash-verified snapshot refresh can be published once from `data/verified-snapshot/manifest.json` while source access is blocked. This records `sourceMode=explicit_verified_snapshot` and does not set a canonical-fetch success time. The manifest, part hashes, compressed hash and complete original-source hash are checked before the bounded render.
 
-The public business policy remains0% commission and a flat$4.99 US delivery fee. Setup-pending stores remain unavailable for ordering; the updater has no order, claim, payment or vendor-activation endpoint.
+The public business policy remains0% commission and a flat$4.99 US customer service fee. Setup-pending stores remain unavailable for ordering; the updater has no order, claim, payment or vendor-activation endpoint.
 
 
 ## Current source-access state
