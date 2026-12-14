@@ -10,6 +10,8 @@ on:
       - '.github/workflows/instafoods-catalog-hourly.yml'
       - 'scripts/sync_food_vendors.py'
       - 'scripts/test_food_sync.py'
+      - 'scripts/apply_verified_food_snapshot.py'
+      - 'data/verified-snapshot/**'
       - 'food-vendors-sync.json'
 
 permissions:
@@ -47,7 +49,7 @@ jobs:
             # This runner is disposable. Re-render only our bounded section on the latest remote version.
             git reset --hard origin/main
             source_exit=0
-            python scripts/sync_food_vendors.py || source_exit=$?
+            python scripts/apply_verified_food_snapshot.py || source_exit=$?
             git add index.html data/
             if git diff --cached --quiet; then
               pushed=true
@@ -73,6 +75,6 @@ jobs:
       - name: Record the actual source result
         if: steps.sync.outputs.source_exit != '0'
         run: |
-          echo 'The canonical fetch did not succeed. The previous verified snapshot was retained; see the public sync status and this run log.'
+          echo 'The canonical source is blocked or did not succeed. No blocked-source retry is made while paused. The verified snapshot is retained; see the public sync status and this run log.'
           exit 1
 

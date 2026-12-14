@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "sourceUrl": "https://instafoods.us/api/foods/catalog/public",
+  "sourceRevision": "r-b3a3d0751148875f14ea8ec0f7e99e8074a37d26f0fab69a691b5ad57021311f",
+  "sourceGeneratedAt": "2026-12-14T08:57:54.833Z",
+  "counts": {
+    "stores": 69,
+    "restaurants": 64,
+    "homeChefs": 5,
+    "menuItems": 5580,
+    "itemPhotos": 3380,
+    "logos": 69,
+    "covers": 69,
+    "setupPending": 69
+  },
+  "snapshotBytes": 4395092,
+  "snapshotSha256": "4568eadf343e05fc68c944688c7181124c175bb3d22cad0b51a82188a34df5bb",
+  "compressedSha256": "05bb3fdfdf71e2f6832f0d84ce951c406be155ab579457838e79bf65169b0fe7",
+  "encoding": "gzip-base64-parts",
+  "parts": [
+    {
+      "path": "part-001.b64",
+      "sha256": "62b3ca342ad3ee5e143467cd52c52c776325fbc533802c20e139984844439b2d"
+    },
+    {
+      "path": "part-002.b64",
+      "sha256": "4b19a9c9d78ee4f85c6b2f39366930e864fdd1e32324c0086ea21199e70b1744"
+    },
+    {
+      "path": "part-003.b64",
+      "sha256": "59d7a5a8747f9831bbb406b0aeda85d6e9e822a5d2ef9035575c07cab29364fb"
+    },
+    {
+      "path": "part-004.b64",
+      "sha256": "97ad209156b9e51911a5211546303657a907f45c48d7d650f73c07534acb11d2"
+    },
+    {
+      "path": "part-005.b64",
+      "sha256": "f85430d566a9afcc1b784d3c00ba3e29adc77dcf41e8e9d7f16c9dd9513eed23"
+    },
+    {
+      "path": "part-006.b64",
+      "sha256": "c495f9d74315193eea599e5c8cfcb6a697a970face19adf50f0d4e36dd839453"
+    },
+    {
+      "path": "part-007.b64",
+      "sha256": "494ceaab44f59658f3be065844ac56f70600b93090f6564c2e514f3bb2f88ff0"
+    },
+    {
+      "path": "part-008.b64",
+      "sha256": "40736f5efffd5fa6a9a408575cd42dc0db3812ed03d5b9f7c596ab8e4ab5b4a8"
+    },
+    {
+      "path": "part-009.b64",
+      "sha256": "a13eb41800ca222c6a9a1b97f80bcec517f26c83d2b39e820fca7f7e24515ea2"
+    },
+    {
+      "path": "part-010.b64",
+      "sha256": "0a90ba519f8971807de5f2425ec07617b7ab02dbaf54bc6c3990fee2651a4a7e"
+    },
+    {
+      "path": "part-011.b64",
+      "sha256": "d3b917e2b45a63a5163395e20de99c5c6c38837847ca96f9a70c7072c163ba75"
+    },
+    {
+      "path": "part-012.b64",
+      "sha256": "c0a34697f9b38ff931de227a0b0395c80016e8bca7e9e98d7442d13d3d877f20"
+    },
+    {
+      "path": "part-013.b64",
+      "sha256": "30ada742318c8b2d621f0611679bccf32266fb3db3560ad69b05da7a5e7bdbc6"
+    },
+    {
+      "path": "part-014.b64",
+      "sha256": "d2ee7e7899b21339c94c946159512d1aab31262dd9e45af0fef6187cd0fe3fe7"
+    },
+    {
+      "path": "part-015.b64",
+      "sha256": "6e69d6d61f37fc42d9796d7366ea83fe0b4bdaa0d76ac1ab01fc4dd84024fba9"
+    },
+    {
+      "path": "part-016.b64",
+      "sha256": "5fb49d1de3bce2f29b49ff9b34d17e67b713ba5c26fa167ea8567d433a2a5a04"
+    },
+    {
+      "path": "part-017.b64",
+      "sha256": "1cba2c260136c9ef32407ec1b6c274185850ce246fe96c9e09c123b951672ff6"
+    },
+    {
+      "path": "part-018.b64",
+      "sha256": "4fcc098720a36bf2ed0ce6dc63400798f3a2d363436a96e7cd750926cc1fc5cc"
+    },
+    {
+      "path": "part-019.b64",
+      "sha256": "9ab04d64d7ded61352dbeb498940b7d161a81df48fe7b8a633d5862dff8f562c"
+    },
+    {
+      "path": "part-020.b64",
+      "sha256": "001ae5a9e3a3c6060d29dc79f3dd76a0291512f0c27d2326ada5f29f9525a54c"
+    },
+    {
+      "path": "part-021.b64",
+      "sha256": "a7fa2828bcdb1c98af5454a3dedaa7b3de4593b1f6d20ea212f93ae27fd9bd19"
+    },
+    {
+      "path": "part-022.b64",
+      "sha256": "3f6af1c2a273ef27fba31503fd900ed910b7bf7c36448eeaf870e1d5bcba740c"
+    },
+    {
+      "path": "part-023.b64",
+      "sha256": "755ce2bd71bff95ad31ce2d2b38b675cb2ab6be7c0b1d0e5b02a28b1062cf06a"
+    },
+    {
+      "path": "part-024.b64",
+      "sha256": "22c4f7f8597a1a8935354ea22e7e5c4e610bbf9493d32d8dba15330b049bcade"
+    },
+    {
+      "path": "part-025.b64",
+      "sha256": "77471dda0515264a13018957042d05ff1cba956f2922003beea560c5f15e5e11"
+    },
+    {
+      "path": "part-026.b64",
+      "sha256": "dab4fdcf372028ffe51668267b4eb8aaff3cb98a985ef376508e32e1dad404fb"
+    },
+    {
+      "path": "part-027.b64",
+      "sha256": "44bd14f09fa8c2b996abfdb20bccbebb1e57623693870f276b5202b1539d64d3"
+    }
+  ],
+  "purpose": "Owner-authorized one-time verified snapshot refresh; not a successful unattended source fetch."
+}

@@ -146,6 +146,36 @@ class SyncContract(unittest.TestCase):
         self.assertEqual(status["lastResult"], "paused")
         self.assertIsNone(status["nextExpectedRunAt"])
 
+    def test_blocked_hourly_state_makes_no_source_request(self):
+        config = json.loads((self.root / "food-vendors-sync.json").read_text())
+        config.update(enabled=False, hourlySourceState="blocked", pausedReason="Source owner access repair required")
+        (self.root / "food-vendors-sync.json").write_text(json.dumps(config))
+        with patch.object(sync, "fetch_source") as fetch:
+            self.assertEqual(sync.run(self.root), 1)
+            fetch.assert_not_called()
+        status = json.loads((self.root / sync.STATUS_PATH).read_text())
+        self.assertEqual(status["lastResult"], "blocked")
+        self.assertEqual(status["hourlySourceState"], "blocked")
+        self.assertFalse((self.root / sync.CACHE_PATH).exists())
+
+    def test_explicit_snapshot_is_separate_from_blocked_canonical_success(self):
+        config = json.loads((self.root / "food-vendors-sync.json").read_text())
+        config.update(enabled=False, hourlySourceState="blocked", pausedReason="Source owner access repair required")
+        (self.root / "food-vendors-sync.json").write_text(json.dumps(config))
+        supplied = self.root / "supplied.json"
+        supplied.write_text(json.dumps(self.source))
+        with patch.object(sync, "fetch_source") as fetch:
+            self.assertEqual(sync.run(self.root, supplied), 0)
+            fetch.assert_not_called()
+        status = json.loads((self.root / sync.STATUS_PATH).read_text())
+        self.assertEqual(status["lastResult"], "snapshot_updated")
+        self.assertEqual(status["sourceMode"], "explicit_verified_snapshot")
+        self.assertEqual(status["hourlySourceState"], "blocked")
+        self.assertIsNone(status.get("lastCanonicalSuccessAt"))
+        self.assertIsNone(status.get("lastSuccessAt"))
+        self.assertTrue(status.get("lastSnapshotAppliedAt"))
+        self.assertEqual(json.loads((self.root / sync.CACHE_PATH).read_text()), self.source)
+
     def test_missing_region_refuses_to_change_other_features(self):
         (self.root / "index.html").write_text("Existing marketplace without a directory")
         with self.assertRaisesRegex(ValueError, "marker"):

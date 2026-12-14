@@ -246,7 +246,7 @@ def render_directory(data, checked_at):
         </div>
         <div class="fv-empty" id="fvEmpty"><p><strong>No vendor matches that search.</strong><br />Try another restaurant, cuisine or food.</p><p><a class="btn btn-gold btn-sm" href="https://instafoods.us" target="_blank" rel="noopener">Open InstaFoods</a></p></div>
         <div class="fv-cta"><h3>See them all live on <span class="gold">InstaFoods</span></h3><p>View complete menus with current names, prices and product photos. Free setup, 0% commission and a flat $4.99 US delivery fee. Ordering stays unavailable until the store is claimed, verified and activated.</p><div class="fv-cta-btns"><a class="btn btn-gold" href="https://instafoods.us" target="_blank" rel="noopener">View all food vendors</a><a class="btn btn-outline" href="https://instafoods.us/foods/vendors" target="_blank" rel="noopener">Find &amp; claim your store</a></div></div>
-        <p class="fv-note">Catalog checked <time datetime="{esc(checked_at)}">{esc(checked_at.replace('T', ' ').replace('Z', ' UTC'))}</time>. Menu links open the current InstaFoods listing. Automatic checks run hourly.</p>
+        <p class="fv-note">Catalog checked <time datetime="{esc(checked_at)}">{esc(checked_at.replace('T', ' ').replace('Z', ' UTC'))}</time>. Menu links open the current InstaFoods listing.</p>
       </div>
     </section>'''
 
@@ -291,14 +291,19 @@ def run(root, fixture=None):
     enabled = config.get("enabled") is True
     status = {**previous_status, "schemaVersion": 1, "sourceUrl": SOURCE_URL,
               "enabled": enabled, "schedule": "17 * * * *", "timezone": "Etc/UTC",
+              "hourlySourceState": config.get("hourlySourceState", "enabled" if enabled else "paused"),
+              "hourlyError": config.get("pausedReason") if not enabled else None,
               "lastAttemptAt": checked, "nextExpectedRunAt": next_run(checked, enabled),
               "statusUrl": "https://lonestarhalalfest.com/" + STATUS_PATH,
               "logUrl": "https://lonestarhalalfest.com/" + HISTORY_PATH}
     if os.environ.get("GITHUB_RUN_ID"):
         status["lastRunUrl"] = "https://github.com/imikool/lonestarhalalfest/actions/runs/" + os.environ["GITHUB_RUN_ID"]
     exit_code = 0
-    if not enabled:
-        status.update(lastResult="paused", changed=False, error=None)
+    if not enabled and not fixture:
+        blocked = config.get("hourlySourceState") == "blocked"
+        status.update(lastResult="blocked" if blocked else "paused", changed=False,
+                      error=config.get("pausedReason") if blocked else None)
+        exit_code = 1 if blocked else 0
     else:
         try:
             if fixture:
@@ -306,11 +311,17 @@ def run(root, fixture=None):
             else:
                 data, attempts = fetch_stable_source(config)
             result = apply_snapshot(root, data, checked)
-            status.update(result, lastResult="updated" if result["changed"] else "unchanged",
-                          lastSuccessAt=checked, lastSuccessfulAppliedAt=checked,
-                          lastAppliedSourceRevision=data["revision"], error=None, attempts=attempts,
-                          sourceMode="explicit_verified_snapshot" if fixture else "canonical_http",
-                          sourceErrorDiagnostics=None)
+            status.update(result,
+                          lastResult=("snapshot_updated" if result["changed"] else "snapshot_unchanged") if fixture else ("updated" if result["changed"] else "unchanged"),
+                          lastSuccessfulAppliedAt=checked, lastAppliedSourceRevision=data["revision"],
+                          error=None, attempts=attempts,
+                          sourceMode="explicit_verified_snapshot" if fixture else "canonical_http")
+            if fixture:
+                status["lastSnapshotAppliedAt"] = checked
+            else:
+                status.update(lastSuccessAt=checked, lastCanonicalSuccessAt=checked,
+                              hourlySourceState="operational", hourlyError=None,
+                              sourceErrorDiagnostics=None)
         except Exception as error:
             status.update(lastResult="failed", changed=False, error=str(error)[:240],
                           sourceErrorDiagnostics=getattr(error, "diagnostics", None))

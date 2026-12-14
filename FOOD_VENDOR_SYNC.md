@@ -10,7 +10,11 @@ Each run rebuilds against the latest main branch and uses normal fast-forward pu
 
 To pause automatic catalog updates, set `enabled` to `false` in `food-vendors-sync.json`. The workflow then records `paused`, makes no source request and preserves the last verified catalog. Re-enable the flag to resume. Disabling the workflow in GitHub Actions also stops its hourly trigger.
 
-Transient network failures and eligible HTTP errors receive up to3 attempts. HTTP401/403 and other access denials are terminal; no alternate host, credentials or access-control workaround is used. Failed fetches keep the last verified snapshot and record a failure. A second complete canonical read verifies that the source revision has not advanced before an update is confirmed; changing revisions are retried within a bounded window. There is no fallback bootstrap and no alternate feed.
+Transient network failures and eligible HTTP errors receive up to3 attempts. HTTP401/403 and other access denials are terminal; no alternate host, credentials or access-control workaround is used. Failed fetches keep the last verified snapshot and record a failure. A second complete canonical read verifies that the source revision has not advanced before an update is confirmed; changing revisions are retried within a bounded window. There is no automatic fallback or alternate feed. An owner-authorized, hash-verified snapshot refresh can be published once from `data/verified-snapshot/manifest.json` while source access is blocked. This records `sourceMode=explicit_verified_snapshot` and does not set a canonical-fetch success time. The manifest, part hashes, compressed hash and complete original-source hash are checked before the bounded render.
 
 The public business policy remains0% commission and a flat$4.99 US delivery fee. Setup-pending stores remain unavailable for ordering; the updater has no order, claim, payment or vendor-activation endpoint.
 
+
+## Current source-access state
+
+The hourly GitHub workflow remains configured at minute 17 UTC. Ordinary runner GETs were denied by Cloudflare Error 1010 (`browser_signature_banned`, nonretryable) on 2026-12-14 at 09:17:50 UTC, request ID `a69c1e23d819388e-IAD`. `enabled=false` and `hourlySourceState=blocked` suppress further source requests. Scheduled jobs record the blocked state without fetching. The owner-authorized static snapshot publication is separate from an operational hourly sync. Re-enable only after the upstream owner fixes the supported server-fetch policy, then verify a real canonical read and live publication.

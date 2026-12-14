@@ -1,11 +1,14 @@
 {
   "schemaVersion": 1,
-  "enabled": true,
+  "enabled": false,
   "sourceUrl": "https://instafoods.us/api/foods/catalog/public",
   "schedule": "17 * * * *",
   "timezone": "Etc/UTC",
   "attempts": 3,
   "publicLogEntries": 168,
-  "scope": "Food Vendors section and public catalog cache only; retain all other website content and features"
+  "scope": "Food Vendors section and public catalog cache only; retain all other website content and features",
+  "hourlySourceState": "blocked",
+  "pausedReason": "Cloudflare Error 1010 browser_signature_banned: ordinary GitHub runner GET denied; owner policy repair required before resuming.",
+  "blockedAt": "2026-12-14T09:17:50Z",
+  "blockedRequestId": "a69c1e23d819388e-IAD"
 }
-
