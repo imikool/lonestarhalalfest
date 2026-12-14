@@ -2518,19 +2518,28 @@
         min-height: 38px; padding: 8px 10px;
         font-size: 0.9rem; border-bottom: 0;
       }
+      /* Menu scroll arrows: solid gold discs with a bold dark chevron,
+         one pinned at each end of the bar, so they are unmistakable
+         against the pale menu band in light and dark mode alike.
+         Even at the end of the scroll (disabled) they stay clearly
+         visible — only slightly muted, never faded away. */
       .nav-arrow {
-        flex: none; width: 34px; height: 34px; border-radius: 50%;
+        flex: none; width: 40px; height: 40px; border-radius: 50%;
         display: inline-flex; align-items: center; justify-content: center;
-        border: 1.5px solid var(--line-strong);
-        background: var(--paper); color: var(--green-800); cursor: pointer;
-        transition: border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+        border: 2px solid var(--gold-600);
+        background: var(--gold-500); color: #231a02; cursor: pointer;
+        box-shadow: 0 2px 8px rgba(138, 102, 13, 0.35);
+        transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
       }
-      .nav-arrow:hover { border-color: var(--gold-600); color: var(--green-700); }
-      .nav-arrow:focus-visible { outline: 3px solid var(--gold-400); outline-offset: 2px; }
-      .nav-arrow:disabled { opacity: 0.3; cursor: default; }
+      .nav-arrow svg { width: 20px; height: 20px; }
+      .nav-arrow:hover { background: var(--gold-400); border-color: var(--gold-600); color: #231a02; }
+      .nav-arrow:focus-visible { outline: 3px solid var(--green-700); outline-offset: 2px; }
+      .nav-arrow:disabled { opacity: 0.55; cursor: default; }
+      .nav-arrow:disabled:hover { background: var(--gold-500); }
       @media (prefers-color-scheme: dark) {
-        .nav-arrow { color: var(--gold-400); background: var(--green-950); }
-        .nav-arrow:hover { color: var(--gold-400); }
+        .nav-arrow { color: #231a02; background: var(--gold-500); border-color: var(--gold-400); }
+        .nav-arrow:hover { color: #231a02; background: var(--gold-400); }
+        .nav-arrow:focus-visible { outline-color: var(--gold-400); }
       }
       @media (max-width: 960px) {
         .main-nav { display: block; }
@@ -2539,7 +2548,7 @@
         .main-nav .nav-links a { width: auto; min-height: 38px; padding: 8px 10px; font-size: 0.9rem; border-bottom: 0; }
       }
       @media (max-width: 760px) {
-        .nav-arrow { width: 32px; height: 32px; }
+        .nav-arrow { width: 38px; height: 38px; }
         .main-nav .nav-links a { font-size: 0.87rem; min-height: 36px; padding: 7px 9px; }
       }
 
@@ -2745,7 +2754,7 @@
       <nav class="main-nav" id="mainNav" aria-label="Main menu">
         <div class="wrap nav-inner">
           <button type="button" class="nav-arrow" id="navPrev" aria-label="Scroll menu back" disabled>
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg>
           </button>
           <div class="nav-scroll" id="navScroll">
           <ul class="nav-links">
@@ -2765,7 +2774,7 @@
           </ul>
           </div>
           <button type="button" class="nav-arrow" id="navNext" aria-label="Scroll menu forward">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg>
           </button>
         </div>
       </nav>
