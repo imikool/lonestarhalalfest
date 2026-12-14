@@ -4,12 +4,24 @@
   "enabled": true,
   "schedule": "17 * * * *",
   "timezone": "Etc/UTC",
-  "lastAttemptAt": "2026-12-14T09:15:13Z",
-  "nextExpectedRunAt": "2026-12-14T09:17:00Z",
+  "lastAttemptAt": "2026-12-14T09:17:50Z",
+  "nextExpectedRunAt": "2026-12-14T10:17:00Z",
   "statusUrl": "https://lonestarhalalfest.com/data/instafoods-sync-status.json",
   "logUrl": "https://lonestarhalalfest.com/data/instafoods-sync-log.json",
-  "lastRunUrl": "https://github.com/imikool/lonestarhalalfest/actions/runs/49252151419",
+  "lastRunUrl": "https://github.com/imikool/lonestarhalalfest/actions/runs/49252617504",
   "lastResult": "failed",
   "changed": false,
-  "error": "Canonical public feed HTTP403"
+  "error": "Canonical public feed HTTP403",
+  "sourceErrorDiagnostics": {
+    "status": 403,
+    "method": "GET",
+    "url": "https://instafoods.us/api/foods/catalog/public",
+    "responseHeaders": {
+      "content-type": "application/json; charset=utf-8",
+      "server": "cloudflare",
+      "cf-ray": "a69c1e23d819388e-IAD"
+    },
+    "responseBodySha256": "b7239db2e1a1bdb60a2cfc24a2b4fbae9cbfcd7f7b1921bba32443c744220e1a",
+    "responseExcerpt": "{\"type\":\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1010/\",\"title\":\"Error 1010: Access denied\",\"status\":403,\"detail\":\"The site owner has blocked access based on your browser's signature.\",\"instance\":\"a69c1e23d819388e\",\"error_code\":1010,\"error_name\":\"browser_signature_banned\",\"error_category\":\"access_denied\",\"ray_id\":\"a69c1e23d819388e\",\"timestamp\":\"2026-12-14T09:17:50Z\",\"zone\":\"instafoods.us\",\"cloudflare_error\":true,\"retryable\":false,\"owner_action_required\":true,\"what_you_should_do\":\"**Do not retry.** Your user-agent has been banned "
+  }
 }

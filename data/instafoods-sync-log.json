@@ -9,5 +9,16 @@
     "sourceMode": null,
     "error": "Canonical public feed HTTP403",
     "lastRunUrl": "https://github.com/imikool/lonestarhalalfest/actions/runs/49252151419"
+  },
+  {
+    "lastAttemptAt": "2026-12-14T09:17:50Z",
+    "lastSuccessAt": null,
+    "lastResult": "failed",
+    "sourceRevision": null,
+    "counts": null,
+    "changed": false,
+    "sourceMode": null,
+    "error": "Canonical public feed HTTP403",
+    "lastRunUrl": "https://github.com/imikool/lonestarhalalfest/actions/runs/49252617504"
   }
 ]
