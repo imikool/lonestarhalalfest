@@ -132,7 +132,16 @@ def fetch_source(config):
         except urllib.error.HTTPError as error:
             # Authentication, denial and challenges are terminal. No alternate host or headers.
             if error.code not in (408, 429, 500, 502, 503, 504) or attempt == attempts:
-                raise RuntimeError(f"Canonical public feed HTTP{error.code}") from error
+                failure = RuntimeError(f"Canonical public feed HTTP{error.code}")
+                body = error.read(2048)
+                failure.diagnostics = {
+                    "status": error.code, "method": "GET", "url": SOURCE_URL,
+                    "responseHeaders": {key.lower(): value for key, value in error.headers.items()
+                                        if key.lower() in ("server", "content-type", "cf-ray", "via", "x-request-id", "x-mitmproxy-blocked-reason")},
+                    "responseBodySha256": hashlib.sha256(body).hexdigest(),
+                    "responseExcerpt": re.sub(r"<[^>]+>", " ", body.decode("utf-8", "replace"))[:600],
+                }
+                raise failure from error
         except (urllib.error.URLError, TimeoutError):
             if attempt == attempts:
                 raise RuntimeError("Canonical public feed could not be reached")
@@ -300,9 +309,11 @@ def run(root, fixture=None):
             status.update(result, lastResult="updated" if result["changed"] else "unchanged",
                           lastSuccessAt=checked, lastSuccessfulAppliedAt=checked,
                           lastAppliedSourceRevision=data["revision"], error=None, attempts=attempts,
-                          sourceMode="explicit_verified_snapshot" if fixture else "canonical_http")
+                          sourceMode="explicit_verified_snapshot" if fixture else "canonical_http",
+                          sourceErrorDiagnostics=None)
         except Exception as error:
-            status.update(lastResult="failed", changed=False, error=str(error)[:240])
+            status.update(lastResult="failed", changed=False, error=str(error)[:240],
+                          sourceErrorDiagnostics=getattr(error, "diagnostics", None))
             exit_code = 1
     write_atomic(root / STATUS_PATH, status)
     history = read_json(root / HISTORY_PATH, [])
