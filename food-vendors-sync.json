@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "enabled": true,
+  "sourceUrl": "https://instafoods.us/api/foods/catalog/public",
+  "schedule": "17 * * * *",
+  "timezone": "Etc/UTC",
+  "attempts": 3,
+  "publicLogEntries": 168,
+  "scope": "Food Vendors section and public catalog cache only; retain all other website content and features"
+}
+

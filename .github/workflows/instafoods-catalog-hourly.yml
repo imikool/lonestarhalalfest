@@ -1,0 +1,78 @@
+name: Hourly InstaFoods catalog sync
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/instafoods-catalog-hourly.yml'
+      - 'scripts/sync_food_vendors.py'
+      - 'scripts/test_food_sync.py'
+      - 'food-vendors-sync.json'
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: instafoods-catalog-sync
+  cancel-in-progress: false
+
+jobs:
+  reconcile:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Read the current main branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Verify the bounded reconciliation contract
+        run: python -m unittest discover -s scripts -p 'test_food_sync.py' -v
+      - name: Reconcile the public catalog without overwriting concurrent edits
+        id: sync
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          pushed=false
+          source_exit=0
+          for attempt in 1 2 3; do
+            git fetch origin main --depth=1
+            # This runner is disposable. Re-render only our bounded section on the latest remote version.
+            git reset --hard origin/main
+            source_exit=0
+            python scripts/sync_food_vendors.py || source_exit=$?
+            git add index.html data/
+            if git diff --cached --quiet; then
+              pushed=true
+              break
+            fi
+            git commit -m 'Reconcile public InstaFoods food vendor catalog'
+            if git push origin HEAD:main; then
+              pushed=true
+              break
+            fi
+            echo 'Main changed during reconciliation; rebuilding against the latest version.'
+          done
+          if [ "$pushed" != true ]; then
+            echo 'Could not publish without overwriting concurrent work.'
+            exit 1
+          fi
+          echo "source_exit=$source_exit" >> "$GITHUB_OUTPUT"
+          echo "published_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Request the existing GitHub Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST repos/imikool/lonestarhalalfest/pages/builds
+      - name: Record the actual source result
+        if: steps.sync.outputs.source_exit != '0'
+        run: |
+          echo 'The canonical fetch did not succeed. The previous verified snapshot was retained; see the public sync status and this run log.'
+          exit 1
+
