@@ -211,7 +211,7 @@ BROWSER_REFRESH = r'''<script>
   const info=document.createElement('span');
   note.append(info);
   const hour=3600000;
-  let busy=false, timer, due=0, failures=0, lastGood=0, dynamic=false;
+  let busy=false, timer, due=0, failures=0, lastGood=0, dynamic=false, blocked=false;
   const checked=value=>{if(!value)throw Error('Incomplete public catalog')};
   const label=v=>typeof v==='string'&&v.trim();
   function validate(d){
@@ -282,11 +282,17 @@ BROWSER_REFRESH = r'''<script>
   root.addEventListener('input',apply);
   root.addEventListener('click',e=>{if(e.target.closest('[data-fv-filter]'))apply()});
   async function refresh(){
-    if(busy)return;
+    if(busy||blocked)return;
     busy=true;clearTimeout(timer);
     const abort=new AbortController(),stop=setTimeout(()=>abort.abort(),25000);
     try{
       const res=await fetch('https://instafoods.us/api/foods/catalog/public',{credentials:'omit',cache:'no-store',redirect:'error',signal:abort.signal});
+      if(res.status===401||res.status===403){
+        blocked=true;
+        info.textContent=lastGood?' Live updates are unavailable for this visit. Showing the last verified list.':' Live updates are unavailable for this visit. Showing the saved catalog.';
+        root.dataset.refreshState='blocked';
+        return;
+      }
       checked(res.ok);const d=await res.json(),counts=validate(d);
       if(root.dataset.catalogRevision!==d.revision){
         const fragment=document.createDocumentFragment();
@@ -307,8 +313,12 @@ BROWSER_REFRESH = r'''<script>
       root.dataset.refreshState=lastGood?'retained':'snapshot';
     }finally{
       clearTimeout(stop);busy=false;
-      const delay=failures?Math.min(hour,60000*2**Math.min(failures-1,6)):hour-Date.now()%hour;
-      due=Date.now()+delay;root.dataset.nextRefresh=new Date(due).toISOString();timer=setTimeout(refresh,delay);
+      if(blocked){
+        due=0;delete root.dataset.nextRefresh;
+      }else{
+        const delay=failures?Math.min(hour,60000*2**Math.min(failures-1,6)):hour-Date.now()%hour;
+        due=Date.now()+delay;root.dataset.nextRefresh=new Date(due).toISOString();timer=setTimeout(refresh,delay);
+      }
     }
   }
   window.addEventListener('pageshow',e=>{if(e.persisted)refresh()});
